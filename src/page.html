@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare 78 AI-related US stocks, ADRs, and ETFs with NVIDIA across three market phases.">
+<meta name="description" content="Compare 78 AI-related US stocks, ADRs, and ETFs across four phases, with quantitative stock and allocation research.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>@@TITLE@@</title><style>@@STYLE@@</style>
 </head>
@@ -59,12 +59,39 @@
 </section>
 <section id="analysis" class="analysis section"><div class="wrap">
 <div class="section-heading"><span class="section-number">04</span><div><h2 data-copy="research.title"></h2><p id="research-intro"></p></div></div>
-<div id="research-cards" class="research-cards"></div>
-<article class="research-block"><h3 data-copy="research.updateTitle"></h3><p class="research-body" id="update-body"></p></article>
-<article class="research-block"><h3 data-copy="research.categoryTitle"></h3><p class="research-body" id="category-body"></p><div class="research-table-scroll" id="category-table"></div><p class="note" data-copy="research.categoryNote"></p></article>
-<article class="research-block"><h3 data-copy="research.tradeoffTitle"></h3><p class="research-body" id="tradeoff-body"></p><div class="research-chart-heading"><h4 data-copy="research.scatterTitle"></h4><div class="segmented" id="research-sample" role="group" data-aria-copy="research.sampleLabel"></div></div><div id="scatter-box"><svg id="research-scatter" role="img" data-aria-copy="research.scatterAria"></svg></div><p class="note" data-copy="research.scatterHint"></p><div class="research-table-scroll" id="quartile-table"></div><p class="note" data-copy="research.quartileNote"></p></article>
-<article class="research-block"><h3 data-copy="research.robustTitle"></h3><p class="research-body" id="robust-body"></p><div class="research-table-scroll" id="robust-table"></div><p class="note" data-copy="research.robustNote"></p></article>
-<article class="research-block"><h3 data-copy="research.retentionTitle"></h3><p class="research-body" id="retention-body"></p><div class="research-table-scroll" id="retention-table"></div><p class="note" data-copy="research.retentionNote"></p></article>
+<article class="research-block research-opening" id="market-regimes">
+  <h3 data-copy="research.regimeTitle"></h3><p class="research-body" id="regime-body"></p>
+  <div id="phase-breadth" class="breadth-grid"></div>
+  <div id="short-rebound" class="short-rebound"></div><p class="note" id="short-rebound-note"></p>
+  <p class="mobile-hint research-scroll-hint" data-copy="research.scrollHint"></p><div class="research-table-scroll" id="group-regimes"></div><p class="note" data-copy="research.regimeNote"></p>
+</article>
+<article class="research-block" id="security-screen">
+  <h3 data-copy="research.screenTitle"></h3><p class="research-body" id="screen-body"></p>
+  <div class="research-controls">
+    <div class="segmented" id="research-sample" role="group" data-aria-copy="research.sampleLabel"></div>
+    <div class="segmented" id="research-axes" role="group" data-aria-copy="research.axesLabel"></div>
+  </div>
+  <div id="scatter-box"><svg id="research-scatter" role="group" data-aria-copy="research.scatterAria"></svg></div>
+  <p class="note" data-copy="research.scatterHint"></p>
+  <div class="research-chart-heading"><h4 data-copy="research.candidateTitle"></h4><div class="segmented" id="screen-options" role="group" data-aria-copy="research.screenLabel"></div></div>
+  <p class="research-body" id="screen-rules"></p><p class="mobile-hint research-scroll-hint" data-copy="research.scrollHint"></p><div class="research-table-scroll" id="screen-table"></div>
+  <details class="screen-method"><summary data-copy="research.screenMethod"></summary><p class="note" id="screen-method-body"></p></details>
+  <p class="note" id="stability-note"></p>
+</article>
+<article class="research-block" id="allocation">
+  <h3 data-copy="research.allocationTitle"></h3><p class="research-body" id="allocation-body"></p>
+  <div class="segmented allocation-tabs" id="portfolio-options" role="group" data-aria-copy="research.allocationLabel"></div>
+  <div class="allocation-panel">
+    <div><h4 data-copy="research.weightTitle"></h4><div id="portfolio-weights"></div></div>
+    <div><h4 data-copy="research.replayTitle"></h4><div id="portfolio-legend" class="portfolio-legend"></div><svg id="portfolio-chart" role="img" data-aria-copy="research.portfolioAria"></svg><p class="note" id="portfolio-risk"></p></div>
+  </div>
+  <p class="mobile-hint research-scroll-hint" data-copy="research.scrollHint"></p><div class="research-table-scroll" id="portfolio-metrics"></div><p class="note" id="portfolio-note"></p>
+</article>
+<article class="research-block" id="holdout">
+  <h3 data-copy="research.holdoutTitle"></h3><p class="research-body" id="holdout-body"></p>
+  <p class="mobile-hint research-scroll-hint" data-copy="research.scrollHint"></p><div class="research-table-scroll" id="holdout-table"></div><p class="note" data-copy="research.holdoutNote"></p>
+  <div id="pool-check" class="pool-check" hidden><h4 data-copy="research.poolTitle"></h4><p class="research-body" id="pool-body"></p><div class="research-table-scroll" id="pool-table"></div></div>
+</article>
 <div class="research-conclusion"><h3 data-copy="research.conclusionTitle"></h3><p id="research-conclusion"></p></div>
 </div></section>
 <aside class="method-note wrap"><h2 data-copy="methodShortTitle"></h2><p data-copy="methodShort"></p><p data-copy="methodSource"></p><p data-copy="methodLimits"></p></aside>

@@ -1,23 +1,19 @@
 {
-  "title": "AI-Related US Stocks: Three Market Phases",
+  "title": "AI-Related US Stocks: Four Market Phases",
   "edition": "June to {endMonth} {year} | Historical research",
   "nav": [
-    "Three phases",
+    "Four phases",
     "Price paths",
     "Compare data",
-    "Analysis"
+    "Stock selection & allocation"
   ],
   "download": "Download data",
   "print": "Print / Save PDF",
   "phaseNames": [
-    "First drawdown",
-    "Rebound",
-    "Phase 3"
-  ],
-  "phaseRanges": [
-    "06.30 \u2192 07.29",
-    "07.29 \u2192 09.22",
-    "09.22 \u2192 {endDotted} close"
+    "Initial pullback",
+    "Summer-to-fall rebound",
+    "Deep drawdown",
+    "Late-November rebound"
   ],
   "chartAxis": "Starting value = 100",
   "searchLabel": "Find securities",
@@ -28,40 +24,39 @@
   "noResults": "No matching securities. Try another search or filter.",
   "columns": [
     "Security",
-    "First drawdown",
-    "Rebound",
+    "Phase 1",
+    "Phase 2",
     "Phase 3",
+    "Phase 4",
     "Full period",
     "Ann. volatility"
   ],
   "columnTitles": [
     "Ticker, name, and categories",
     "June 30 close to July 29 close",
-    "July 29 close to September 22 close",
-    "September 22 close to {endDay} close",
-    "June 30 close to {endDay} close",
-    "Sample standard deviation of available daily returns through {endDay}, multiplied by the square root of 252"
+    "July 29 close to October 6 close",
+    "October 6 close to the {fourthBase} close",
+    "{fourthBase} close to the {endShort} close, including the {fourthStart} session",
+    "June 30 close to the {endShort} close",
+    "Sample standard deviation of available daily returns through {endShort} multiplied by the square root of 252"
   ],
-  "tableMissing": "A dash indicates an incomplete window: SKHY lacks phase 1; NCLD and LYTE lack phases 1 and 2. Missing history is not imputed. ETFs and individual stocks may have overlapping exposure.",
+  "tableMissing": "A dash indicates missing endpoint prices. SKHY lacks phase 1, and NCLD and LYTE lack phases 1 and 2. Their charts start at the first available price.",
   "benchmark": "Benchmark",
   "more": "View details",
   "close": "Close details",
   "detailVs": "vs. NVDA",
   "detailPp": "percentage points",
   "detailLabels": [
-    "First 5 rebound days",
-    "First 10 rebound days",
-    "First close up 10%",
-    "First close up 20%",
+    "Annualized volatility",
+    "Full-period max closing drawdown",
     "Phase 3 max closing drawdown",
-    "Rebound profit retained",
-    "October return (9/30 to 10/30)",
-    "Rebound from July 31"
+    "Daily correlation with NVDA",
+    "Beta versus NVDA",
+    "Up-day capture",
+    "Down-day capture"
   ],
-  "tradingDays": "trading days",
-  "notReached": "Not reached in window",
   "unavailable": "Insufficient comparable history",
-  "detailFootnote": "Phase 3 maximum drawdown uses available closes from September 22 to {endDay}. Rebound profit retained = ({endDay} close \u2212 July 29 close) \u00f7 (September 22 close \u2212 July 29 close) for positive rebounds. At zero or below, all rebound gains are gone. Above 100%, the ending price is higher than the rebound endpoint. October return uses the September 30 and October 30 closes. First threshold hits count trading days.",
+  "detailFootnote": "Maximum drawdown measures the loss from a prior closing peak to a later low. Risk uses available daily returns. Capture is conditional on NVDA trading up or down. Phase 4 has {phase4Sessions} daily returns measured from the {fourthBase} close, including the {fourthStart} session.",
   "footer": "Historical market research | Data through {endISO}",
   "footerNote": "For understanding price behavior; not personalized investment advice.",
   "skip": "Skip to main content",
@@ -76,10 +71,10 @@
     "power-grid-generation": "Grid & modular power"
   },
   "titleLead": "AI-related US stocks",
-  "titleTail": "Three market phases",
-  "introLead": "Compare 78 AI-related US stocks, ADRs, and ETFs with NVIDIA through the first drawdown, the rebound, and the period since September 22.",
+  "titleTail": "Four market phases",
+  "introLead": "Compare returns, upside response, and risk for 78 AI-related US stocks, ADRs, and ETFs against NVIDIA across four market phases.",
   "introScope": "Eight categories: AI applications, Agent Infra, consumer electronics, Neocloud, compute, optical interconnects, memory & storage, and grid & modular power.",
-  "introFoot": "Dates are shared across securities, not chosen to favor each stock. July 29 was identified in hindsight as NVDA's lowest July closing price.",
+  "introFoot": "All securities use common closing-price boundaries. Phase 4 is based at 100 at the {fourthBase} close and includes the {fourthStart} session.",
   "shortCutoff": "Latest complete close | {endLong}",
   "overviewTitle": "78 securities, one market journey",
   "overviewIntro": "A security can belong to multiple categories. Category counts overlap; the full universe is deduplicated. Select a phase to rebase prices at that phase's start.",
@@ -92,31 +87,35 @@
   "overviewNoMatch": "No matching securities. The chart retains NVDA as the benchmark.",
   "periodNames": [
     "Full period",
-    "First drawdown",
-    "Rebound",
-    "Phase 3"
+    "Phase 1",
+    "Phase 2",
+    "Phase 3",
+    "Phase 4"
   ],
   "stageLabels": [
-    "01 First drawdown",
+    "01 Pullback",
     "02 Rebound",
-    "03 Since Sep. 22"
+    "03 Drawdown",
+    "04 Rebound"
   ],
   "stageNarrow": [
-    "01 Decline",
-    "02 Rebound",
-    "03 Phase 3"
+    "01",
+    "02",
+    "03",
+    "04"
   ],
   "allThemes": "All categories",
   "reset": "Reset",
   "explorerTitle": "Compare performance side by side",
-  "explorerIntro": "See returns in each phase and over the full period. Compare the bars, then select securities to examine alongside NVDA.",
+  "explorerIntro": "Compare returns for four phases and the full period in percentages or relative to NVDA. Select securities to open their own price chart.",
   "sortLabel": "Sort by",
   "orderLabel": "Order",
   "sortOptions": [
     "Ticker",
-    "First drawdown",
-    "Rebound",
+    "Phase 1",
+    "Phase 2",
     "Phase 3",
+    "Phase 4",
     "Full period",
     "Ann. volatility"
   ],
@@ -142,33 +141,28 @@
   "absoluteNote": "Shared scale | Right: gain; left: loss | NVDA stays first when included in the results",
   "relativeNote": "Return difference vs. NVDA (percentage points) | Right: outperformance; left: underperformance | NVDA stays first when included",
   "matrixHead": [
-    "First drawdown",
-    "Rebound",
+    "Phase 1",
+    "Phase 2",
     "Phase 3",
+    "Phase 4",
     "Full period"
-  ],
-  "matrixDates": [
-    "6/30 \u2192 7/29",
-    "7/29 \u2192 9/22",
-    "9/22 \u2192 {endShort}",
-    "6/30 \u2192 {endShort}"
   ],
   "checkboxSelect": "Select",
   "compareEyebrow": "SELECTED COMPARISON",
   "compareTitle": "Selected securities | Comparison",
-  "compareIntro": "NVDA remains the common benchmark. The table shows returns in each phase and the difference versus NVDA.",
+  "compareIntro": "Compare price paths from a common base and each phase's return against NVDA. Phase 4 includes the {fourthStart} session and uses the {fourthBase} close as its base.",
   "compareClose": "Close comparison",
   "compareColumnReturn": "Return",
   "compareColumnRelative": "vs. NVDA",
   "relativeUnit": "pp",
   "removeSelected": "Deselect",
   "methodShortTitle": "Data and methodology",
-  "methodShort": "Prices run through the {endLong} US regular-session close. Returns use adjusted closing prices and exclude transaction costs and taxes. Annualized volatility is the sample standard deviation of available daily returns multiplied by the square root of 252. Phase 3 maximum drawdown measures the worst closing-price decline from the running peak within the phase.",
-  "methodLimits": "Phase boundaries were chosen in hindsight. The sample is curated, and category memberships and ETF holdings overlap. Medians describe the typical measured security. Rank correlations describe the relationship between two rankings in this sample.",
+  "methodShort": "Data runs through the {endLong} US regular-session close. Returns use adjusted closes and include daily returns after each starting close. Phase 4 begins at the {fourthBase} close, starting with the {fourthStart} session, with {phase4Sessions} daily returns.",
+  "methodLimits": "Annualized volatility uses sample daily volatility multiplied by the square root of 252. Beta is covariance with NVDA divided by NVDA's return variance. Capture divides the security's mean return by NVDA's mean return on NVDA up or down days. Categories and ETF holdings can overlap. Portfolio simulations exclude trading costs, slippage, and taxes.",
   "scrollHint": "Scroll horizontally to see every phase",
   "quoteTimeLabel": "Closing-price date",
   "quoteNotes": {
-    "KXIAY": "OTC ADR. Adjusted closes through October 30 are from Yahoo Finance. Later adjusted closes are from Stock Analysis."
+    "KXIAY": "OTC ADR. Prices are shown as adjusted closes for this security."
   },
   "overviewSelected": "Current category",
   "overviewBenchmarkExtra": "plus NVDA benchmark",
@@ -177,7 +171,7 @@
   "switchLanguage": "\u5207\u6362\u5230\u4e2d\u6587",
   "githubLink": "GitHub repository (opens in a new tab)",
   "xLink": "Dexter on X (opens in a new tab)",
-  "metaDescription": "Compare 78 AI-related US stocks, ADRs, and ETFs with NVIDIA across three market phases.",
+  "metaDescription": "Compare 78 AI-related US stocks, ADRs, and ETFs across four phases with stock screens and allocation risk comparisons.",
   "aria": {
     "navigation": "Page navigation",
     "filters": "Category filters",
@@ -276,95 +270,118 @@
     "Phase endpoints"
   ],
   "overviewModeLabel": "Price-path view",
-  "overviewDailyNote": "Daily closing paths retain within-phase fluctuations. Starting value = 100.",
-  "overviewStageNote": "Connect only the window start, phase boundaries, and latest close, omitting fluctuations between them. Both views use the same calendar scale. Later listings begin at their first available close = 100.",
+  "overviewDailyNote": "Daily paths use every available close. The selected period starts at 100. For phase 4, the base is the {fourthBase} close.",
+  "overviewStageNote": "Connect closing prices at the phase boundaries. Later listings begin at the first available close. Phase 4 starts at the {fourthBase} close and includes {fourthStart}.",
   "research": {
-    "title": "Which securities held on to their rebound gains?",
-    "intro": "Full-period analysis uses {completeN} securities with complete histories across all three phases. {incomplete} are still available in the charts and data explorer.",
-    "cards": [
-      {
-        "label": "Positive full-period returns",
-        "note": "Measured from the June 30 close through the {endDay} close."
-      },
-      {
-        "label": "Median full-period return",
-        "note": "NVDA returned {nvdaTotal}; {above} securities outperformed it."
-      },
-      {
-        "label": "Entire rebound profit lost",
-        "note": "The denominator includes only securities that rose during the rebound."
-      }
-    ],
-    "categoryTitle": "Category performance across the full period and since October 30",
-    "categoryBody": "{bestGroup} had the highest median full-period return ({bestTotal}), and {worstGroup} had the lowest ({worstTotal}). Since October 30, even {bestAddedGroup}, the strongest category, had a median return of {bestAdded}. {worstAddedGroup} was weakest at {worstAdded}. Among comparable securities, {gainTicker} gained the most ({gain}) and {lossTicker} fell the most ({loss}).",
-    "categoryColumns": [
-      "Category",
-      "Complete / total",
-      "Phase 1 median",
-      "Rebound median",
-      "Phase 3 median",
-      "Since 10/30 median",
-      "Full-period median",
-      "Positive returns"
-    ],
-    "categoryNote": "Each return is a median of category members with complete histories. One security can appear in multiple categories. The full-period median uses each security's full-period return directly.",
-    "tradeoffTitle": "Rebound size and phase 3 performance",
-    "tradeoffBody": "In the selected sample ({sampleN} securities), the top rebound quartile had a median rebound of {upperRally} and a phase 3 median of {upperD2}. The weakest rebound quartile had a phase 3 median of {lowerD2}. Median annualized volatility was {upperVol} and {lowerVol}, respectively. Spearman's rank correlation between rebound and phase 3 returns was {rhoAll} in the full sample and {rhoEquity} after excluding ETFs.",
+    "title": "Stock selection, allocation, and risk",
+    "intro": "Among {fullCount} securities with complete histories, the median full-period return was {totalMedian}, and NVDA returned {nvdaTotal}. Compare upside response and downside risk by security, then test illustrative allocations against equal weights and NVDA.",
+    "regimeTitle": "Breadth of the rebound",
+    "regimeBody": "Phase 4 has just {phase4Sessions} daily returns. Of {phase4N} securities, {phase4Up} gained and {phase4Above} beat NVDA. The median was {phase4Median}, and NVDA returned {phase4Benchmark}. The preceding phase had a median of {phase3Median} and an NVDA maximum closing drawdown of {phase3Drawdown}.",
+    "breadthUp": "Gained",
+    "breadthAbove": "Beat NVDA",
+    "breadthMedian": "Median return",
+    "regimeGroup": "Category",
+    "regimeNote": "Each phase includes securities with both endpoint prices. Category rows show median returns. One security can belong to more than one category.",
+    "screenTitle": "Compare upside response and downside risk",
+    "screenBody": "Up-day capture measures how a security responds when NVDA rises. Phase 3 maximum drawdown measures the depth of the past decline. The alternative view shows the latest rebound against historical beta. The short rebound and the daily risk estimates use different observation windows.",
+    "sampleLabel": "Security type",
     "sampleLabels": [
-      "All comparable securities",
-      "Stocks / ADRs only"
+      "Stocks / ADRs",
+      "ETFs"
     ],
-    "scatterTitle": "Rebound size versus phase 3 return",
-    "scatterX": "Rebound return (%)",
-    "scatterY": "Phase 3 return (%)",
-    "scatterHint": "The dashed lines intersect at NVDA. Upper-right points had both larger rebounds and higher subsequent returns. Select a point to examine path risk. ETFs and stocks may overlap and are not independent observations.",
-    "quartileColumns": [
-      "Rebound quartile",
-      "Count",
-      "Median rebound",
-      "Phase 3 median",
-      "Full-period median",
-      "Median volatility"
+    "axesLabel": "Scatterplot measures",
+    "axesLabels": [
+      "Upside and drawdown",
+      "Latest rebound and beta"
     ],
-    "quartileNames": [
-      "Weakest 25%",
-      "Lower-middle 25%",
-      "Upper-middle 25%",
-      "Strongest 25%"
+    "axisX": [
+      "Phase 3 max drawdown (%)",
+      "Beta versus NVDA"
     ],
-    "quartileNote": "Groups run from the weakest to strongest rebound, with roughly equal counts. Values are medians, not portfolio returns.",
-    "robustTitle": "How sensitive were the NVDA comparisons to the split date?",
-    "robustBody": "With the July 29 split, the number of securities beating NVDA in every phase rose from {previousLeaderCount} on October 30 to {leaderCount} ({leaderNames}), with {newLeaders} joining the list. Moving the rebound start to July 31 leaves {robustCount} of those securities ({robustNames}). Of that group, {lowVolBothCount} had annualized volatility at or below NVDA's ({lowVolBothNames}).",
-    "robustColumns": [
+    "axisY": [
+      "NVDA up-day capture (%)",
+      "Phase 4 return (%)"
+    ],
+    "scatterAria": "Compare security upside response and risk, with a detail button for each security",
+    "scatterHint": "Solid reference lines mark NVDA. Points are colored by primary category. Hover for the values or select a point to open its details.",
+    "candidateTitle": "Screen securities by objective",
+    "screenLabel": "Screen objective",
+    "screenNames": {
+      "offensive": "Upside",
+      "balanced": "Balanced",
+      "diversifying": "Diversification"
+    },
+    "screenRules": {
+      "offensive": "Prioritize upside capture and past rebounds. Check the phase 3 drawdown to see how much downside accompanied that upside.",
+      "balanced": "Compare upside participation with downside capture to see how much risk came with each security's rebound.",
+      "diversifying": "Look for lower daily correlation with NVDA and compare each security's own volatility, drawdown, and traded value."
+    },
+    "eligible": "{eligible} qualify. Screens require {minDays} paired observations with NVDA, at least {minDirectionDays} days in each NVDA direction, {minVolume} in median traded value over the last {liquidityDays} sessions, and both phase 2 endpoints.",
+    "screenColumns": [
       "Security",
-      "Phase 1",
-      "Rebound",
-      "Phase 3",
-      "Full period",
+      "Percentile score",
+      "Up-day capture",
+      "Down-day capture",
+      "Phase 2",
+      "Phase 3 max drawdown",
+      "Phase 4",
       "Ann. volatility",
-      "Phase 1 to 7/31",
-      "Rebound from 7/31"
+      "NVDA correlation",
+      "20-day median dollar volume"
     ],
-    "robustNote": "Ordered by annualized volatility, with NVDA first. The alternative split uses the July 31 close for the end of phase 1 and the start of the rebound. Phase 3 still starts at the September 22 close.",
-    "retentionTitle": "Rebound profit retained and maximum drawdown",
-    "retentionBody": "Of the {rallyPositive} securities that rose in the rebound, {oldLost} had given back all of those gains by October 30 and {rallyLost} had done so by {endDay}. TEM and SNDK rebounded {temRally} and {sndkRally}, respectively. Starting at 100 on June 30, they ended at {temEnd} and {sndkEnd} and retained {temRetained} and {sndkRetained} of their rebound profits, respectively. NVDA retained {nvdaRetained}.",
-    "retentionColumns": [
-      "Security",
-      "Final value (6/30 = 100)",
-      "Rebound return",
-      "First loss recovered",
-      "Retained on 10/30",
-      "Retained on {endShort}",
-      "Phase 3 max drawdown"
+    "stability": "Using the latest {recentDays} sessions for risk estimates and the same phase 2 return, {retained} of the top {top} names remain. Spearman rank correlation across all eligible stocks is {rankCorr}.",
+    "allocationTitle": "Illustrative allocations by objective",
+    "allocationBody": "Choose an objective to see initial weights and a fixed-unit simulation. The allocation takes four stocks or ADRs in rank order, with at most {maxPerGroup} from any shared category and absolute pairwise daily correlation capped at {maxAbsPairCorr} in the screening window. ETFs are screened separately because their holdings can overlap.",
+    "allocationLabel": "Allocation objective",
+    "weightTitle": "Initial weights",
+    "replayTitle": "Same-sample replay | Entry = 100",
+    "portfolioAria": "Normalized portfolio paths for the illustrated allocation, equal weights, and NVDA",
+    "scenarioNames": {
+      "offensive": "Upside",
+      "balanced": "Balanced",
+      "diversifying": "Diversification",
+      "equalWeight": "Eligible stocks equal weight",
+      "nvda": "NVDA"
+    },
+    "portfolioColumns": [
+      "Scenario",
+      "Through 11/20",
+      "Phase 4",
+      "Simulation return",
+      "Ann. volatility",
+      "Max drawdown",
+      "NVDA correlation",
+      "Beta",
+      "Up-day capture",
+      "Down-day capture"
     ],
-    "retentionNote": "Initial-loss recovery divides by the price decline in phase 1 and is defined for securities that fell. Rebound-profit retention divides by the price gain during the rebound and is defined for securities that rose. Both retention columns use the same July 29 and September 22 closes for each security. Small rebounds can produce very large retention ratios.",
-    "conclusionTitle": "More securities beat NVDA as fewer finished positive",
-    "conclusion": "The number of securities with positive full-period returns fell from {oldPositive} to {positive}. Over the same update, NVDA's full-period return fell from {nvdaOldTotal} to {nvdaTotal}, and the number of securities ahead of the benchmark rose from {oldAbove} to {above}. The phase 3 ranking describes relative performance. Maximum drawdown captures what happened along the way, and the full-period return shows where each security finished from its June 30 baseline.",
-    "sampleLabel": "Research sample",
-    "scatterAria": "Scatterplot of rebound returns and phase 3 returns",
-    "updateTitle": "What changed after October 30",
-    "updateBody": "From the October 30 close to the {endDay} close, {updatePositive} of the {completeN} comparable securities gained. Their median return was {updateMedian}, and NVDA returned {nvdaUpdate}. NVDA's phase 3 return moved from {nvdaPreviousPhase3} to {nvdaPhase3}. The full-period median moved from {oldMedianTotal} to {medianTotal}, and the number of securities ahead of NVDA went from {oldAbove} to {above}. All added trading sessions fall within phase 3.",
-    "noLeaders": "none"
+    "portfolioRisk": "Average pairwise correlation during the simulation was {meanCorr}, with a high of {maxCorr}. By primary category, the largest exposure was {topGroup} ({topWeight}). Initial weights imply an effective security count of {effectiveNames}. Correlations during holding can exceed the screening threshold.",
+    "portfolioNote": "These weights use the full sample available on {signal}. The replay applies them at the {entry} close and holds fixed units through {end}. The first return column covers entry through November 20, part of phase 3.",
+    "holdoutTitle": "Holdout using only earlier price history",
+    "holdoutBody": "The signal uses price history available at the {signal} close. The simulation enters at the {entry} close and holds fixed units through {end}. This test uses today's curated security list, so the universe itself reflects hindsight.",
+    "holdoutNote": "Returns use the simulated closing prices. The method was evaluated over one drawdown-heavy historical interval, before trading costs, slippage, and actual execution constraints.",
+    "holdoutComposition": "Initial weights",
+    "conclusionTitle": "Check upside against drawdown and equal weights",
+    "conclusion": "In the longer holdout, the upside allocation returned {offensiveReturn} with a {offensiveDrawdown} max drawdown, worse than equal weights at {equalReturn} and {equalDrawdown}. Diversification had a smaller decline, returning {diversifiedReturn} with a {diversifiedDrawdown} max drawdown and {diversifiedVol} annualized volatility. The highest phase 4 return among the three allocations was {modelP4Max}, while NVDA returned {benchmarkP4}. Allocating for lower drawdown may come with less participation in a rebound led by one high-beta security.",
+    "firstReboundDay": "Nov 23 session",
+    "followingReboundDays": "Nov 24 to 25 combined",
+    "shortNote": "Of the {dayWinners} securities that gained on the first day, {lower} fell over the following two sessions and {positive} remained above the phase's starting close. Only {leaders} beat NVDA over the full phase.",
+    "screenMethod": "Show score weights",
+    "screenMethodBody": "This screen weights percentile ranks as follows. {weightedRanks}. Scores are weighted percentiles on a 100-point scale, calculated separately for stocks and ETFs. NVDA is the benchmark.",
+    "rankMetrics": {
+      "upCapture": "Higher up-day capture",
+      "phase2": "Higher phase 2 return",
+      "downCapture": "Lower down-day capture",
+      "mdd": "Smaller full-period drawdown",
+      "corrNvda": "Lower daily correlation with NVDA",
+      "vol": "Lower annualized volatility"
+    },
+    "poolTitle": "Shorter test after the universe was fixed",
+    "poolBody": "Signals use the {signal} close, entry uses the {entry} close, and the test ends on {end} after {sessions} daily returns. This window overlaps the longer holdout, and the rules were designed in hindsight.",
+    "scrollHint": "Scroll horizontally to see every column",
+    "replayReturn": "Replay period return"
   },
-  "methodSource": "Historical daily prices through October 30 come from Futu OpenD (77 securities) and Yahoo Finance (KXIAY). Later closes use S&P Global Market Intelligence adjusted prices via Stock Analysis. The overlapping October 30 close aligns the price scales, with proportional adjustments to earlier prices for splits and dividends where applicable."
+  "methodSource": "Adjusted closes are from S&P Global Market Intelligence via Stock Analysis. Listed closing prices were cross-checked against Nasdaq's historical quotes. KXIAY is an OTC ADR.",
+  "phaseIndex": "Phase {number}",
+  "phase4Observation": "{phase4Sessions} daily returns from {fourthStart}"
 }

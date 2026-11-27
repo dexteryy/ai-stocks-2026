@@ -1,197 +1,2023 @@
 {
-  "completeCount": 75,
-  "incompleteTickers": [
-    "LYTE",
-    "NCLD",
-    "SKHY"
+  "summary": {
+    "universeCount": 78,
+    "fullCount": 75,
+    "median": -33.022935,
+    "positiveCount": 14,
+    "aboveNvdaCount": 29,
+    "nvdaReturn": -25.300084,
+    "equityCount": 59,
+    "etfCount": 19
+  },
+  "phases": [
+    {
+      "id": "p1",
+      "n": 75,
+      "median": -20.784456,
+      "positiveCount": 14,
+      "aboveNvdaCount": 18,
+      "nvdaReturn": -5.037733
+    },
+    {
+      "id": "p2",
+      "n": 76,
+      "median": 24.19932,
+      "positiveCount": 68,
+      "aboveNvdaCount": 36,
+      "nvdaReturn": 26.050051
+    },
+    {
+      "id": "p3",
+      "n": 78,
+      "median": -34.123776,
+      "positiveCount": 2,
+      "aboveNvdaCount": 56,
+      "nvdaReturn": -47.529677
+    },
+    {
+      "id": "p4",
+      "n": 78,
+      "median": 4.006262,
+      "positiveCount": 67,
+      "aboveNvdaCount": 1,
+      "nvdaReturn": 18.935713
+    }
   ],
-  "positiveCount": 14,
-  "aboveNvdaCount": 29,
-  "medianTotal": -33.022935,
-  "rallyPositiveCount": 68,
-  "rallyLostCount": 52,
-  "leaders": [
-    "MSFT",
-    "META",
-    "CRM",
-    "NET",
-    "PLTR",
-    "OKTA"
-  ],
-  "robustLeaders": [
-    "CRM",
-    "NET",
-    "PLTR",
-    "OKTA"
-  ],
-  "lowVolLeaders": [
-    "MSFT",
-    "META",
-    "CRM",
-    "NET"
-  ],
-  "lowVolRobustLeaders": [
-    "CRM",
-    "NET"
-  ],
-  "categories": [
+  "groups": [
     {
       "group": "ai-applications",
-      "n": 7,
       "totalN": 7,
-      "positive": 5,
-      "d1": 3.962435,
-      "rally": 14.376403,
-      "d2": -11.568193,
-      "total": 8.358275
+      "phaseMedian": [
+        3.962435,
+        26.272285,
+        -24.095929,
+        7.824119
+      ],
+      "phaseCounts": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "returnMedian": 8.358275,
+      "totalCount": 7,
+      "volMedian": 70.640289,
+      "corrMedian": 0.304244,
+      "upCaptureMedian": 22.830086,
+      "downCaptureMedian": 15.664417
     },
     {
       "group": "agent-infra",
-      "n": 11,
       "totalN": 11,
-      "positive": 10,
-      "d1": 5.425559,
-      "rally": 19.232851,
-      "d2": -9.706241,
-      "total": 15.500652
+      "phaseMedian": [
+        5.425559,
+        27.305102,
+        -19.720876,
+        5.193471
+      ],
+      "phaseCounts": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "returnMedian": 15.500652,
+      "totalCount": 11,
+      "volMedian": 61.816125,
+      "corrMedian": 0.239573,
+      "upCaptureMedian": 28.5876,
+      "downCaptureMedian": 15.8973
     },
     {
       "group": "consumer-electronics",
-      "n": 5,
       "totalN": 5,
-      "positive": 3,
-      "d1": 3.962435,
-      "rally": 18.816068,
-      "d2": -14.934181,
-      "total": 8.358275
+      "phaseMedian": [
+        3.962435,
+        16.915974,
+        -21.280277,
+        8.74581
+      ],
+      "phaseCounts": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "returnMedian": 8.358275,
+      "totalCount": 5,
+      "volMedian": 48.847108,
+      "corrMedian": 0.309982,
+      "upCaptureMedian": 22.830086,
+      "downCaptureMedian": 10.318127
     },
     {
       "group": "neocloud",
-      "n": 9,
       "totalN": 10,
-      "positive": 0,
-      "d1": -23.352941,
-      "rally": 26.719891,
-      "d2": -57.779766,
-      "total": -57.233273
+      "phaseMedian": [
+        -23.352941,
+        22.957364,
+        -56.982409,
+        4.025885
+      ],
+      "phaseCounts": [
+        9,
+        9,
+        10,
+        10
+      ],
+      "returnMedian": -57.233273,
+      "totalCount": 9,
+      "volMedian": 101.705059,
+      "corrMedian": 0.550059,
+      "upCaptureMedian": 81.870777,
+      "downCaptureMedian": 125.252934
     },
     {
       "group": "compute",
-      "n": 14,
       "totalN": 14,
-      "positive": 0,
-      "d1": -21.749864,
-      "rally": 22.109514,
-      "d2": -31.711854,
-      "total": -30.52262
+      "phaseMedian": [
+        -21.757432,
+        25.745663,
+        -35.700163,
+        5.858056
+      ],
+      "phaseCounts": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "returnMedian": -30.52262,
+      "totalCount": 14,
+      "volMedian": 57.530085,
+      "corrMedian": 0.580925,
+      "upCaptureMedian": 67.758898,
+      "downCaptureMedian": 85.386885
     },
     {
       "group": "optical-interconnect",
-      "n": 13,
       "totalN": 14,
-      "positive": 0,
-      "d1": -32.654517,
-      "rally": 28.972748,
-      "d2": -36.951754,
-      "total": -50.507583
+      "phaseMedian": [
+        -32.654517,
+        36.467689,
+        -46.678042,
+        5.44355
+      ],
+      "phaseCounts": [
+        13,
+        13,
+        14,
+        14
+      ],
+      "returnMedian": -50.507583,
+      "totalCount": 13,
+      "volMedian": 92.529097,
+      "corrMedian": 0.571498,
+      "upCaptureMedian": 89.882522,
+      "downCaptureMedian": 115.657362
     },
     {
       "group": "memory-storage",
-      "n": 8,
       "totalN": 9,
-      "positive": 0,
-      "d1": -32.270833,
-      "rally": 37.709857,
-      "d2": -45.196931,
-      "total": -51.92574
+      "phaseMedian": [
+        -32.270833,
+        32.70903,
+        -43.267967,
+        4.406475
+      ],
+      "phaseCounts": [
+        8,
+        9,
+        9,
+        9
+      ],
+      "returnMedian": -51.92574,
+      "totalCount": 8,
+      "volMedian": 88.813841,
+      "corrMedian": 0.588993,
+      "upCaptureMedian": 83.175694,
+      "downCaptureMedian": 101.020552
     },
     {
       "group": "power-grid-generation",
-      "n": 19,
       "totalN": 19,
-      "positive": 0,
-      "d1": -14.141876,
-      "rally": 5.690575,
-      "d2": -24.387097,
-      "total": -33.022935
+      "phaseMedian": [
+        -14.141876,
+        6.553067,
+        -28.193146,
+        2.817746
+      ],
+      "phaseCounts": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "returnMedian": -33.022935,
+      "totalCount": 19,
+      "volMedian": 46.371489,
+      "corrMedian": 0.472035,
+      "upCaptureMedian": 40.653525,
+      "downCaptureMedian": 57.696133
     }
   ],
-  "samples": {
-    "all": {
-      "n": 75,
-      "spearman": -0.518492,
-      "quartiles": [
+  "screens": {
+    "equities": [
+      {
+        "id": "offensive",
+        "candidates": [
+          "OKTA",
+          "BE",
+          "LITE",
+          "DELL",
+          "PLTR",
+          "NBIS",
+          "MRVL",
+          "AMD"
+        ],
+        "eligibleCount": 58,
+        "scores": {
+          "OKTA": 76.12069,
+          "BE": 73.189655,
+          "LITE": 73.103448,
+          "DELL": 70.517241,
+          "PLTR": 70.517241,
+          "NBIS": 69.224138,
+          "MRVL": 68.275862,
+          "AMD": 67.931034
+        }
+      },
+      {
+        "id": "balanced",
+        "candidates": [
+          "OKTA",
+          "PLTR",
+          "MSFT",
+          "ANET",
+          "PANW",
+          "TEM",
+          "SNAP",
+          "META"
+        ],
+        "eligibleCount": 58,
+        "scores": {
+          "OKTA": 78.62069,
+          "PLTR": 75.258621,
+          "MSFT": 73.275862,
+          "ANET": 68.62069,
+          "PANW": 66.810345,
+          "TEM": 66.551724,
+          "SNAP": 65.0,
+          "META": 64.224138
+        }
+      },
+      {
+        "id": "diversifying",
+        "candidates": [
+          "AAPL",
+          "MSFT",
+          "CRM",
+          "AMZN",
+          "META",
+          "DUOL",
+          "PANW",
+          "NOW"
+        ],
+        "eligibleCount": 58,
+        "scores": {
+          "AAPL": 89.913793,
+          "MSFT": 86.551724,
+          "CRM": 83.103448,
+          "AMZN": 80.258621,
+          "META": 79.568966,
+          "DUOL": 78.275862,
+          "PANW": 77.413793,
+          "NOW": 76.724138
+        }
+      }
+    ],
+    "etfs": [
+      {
+        "id": "offensive",
+        "candidates": [
+          "DRAM",
+          "EWY",
+          "SOXX",
+          "SMH",
+          "QTUM",
+          "AIPO",
+          "GRID",
+          "NLR"
+        ],
+        "eligibleCount": 14,
+        "scores": {
+          "DRAM": 72.142857,
+          "EWY": 70.714286,
+          "SOXX": 68.928571,
+          "SMH": 66.071429,
+          "QTUM": 65.714286,
+          "AIPO": 61.428571,
+          "GRID": 58.214286,
+          "NLR": 48.571429
+        }
+      },
+      {
+        "id": "balanced",
+        "candidates": [
+          "GRID",
+          "DTCR",
+          "UTES",
+          "QTUM",
+          "NUKZ",
+          "ICLN",
+          "EWY",
+          "AIPO"
+        ],
+        "eligibleCount": 14,
+        "scores": {
+          "GRID": 69.285714,
+          "DTCR": 64.285714,
+          "UTES": 64.285714,
+          "QTUM": 62.5,
+          "NUKZ": 57.5,
+          "ICLN": 55.714286,
+          "EWY": 55.0,
+          "AIPO": 53.928571
+        }
+      },
+      {
+        "id": "diversifying",
+        "candidates": [
+          "UTES",
+          "ICLN",
+          "DTCR",
+          "TAN",
+          "NUKZ",
+          "NLR",
+          "URA",
+          "GRID"
+        ],
+        "eligibleCount": 14,
+        "scores": {
+          "UTES": 90.714286,
+          "ICLN": 85.0,
+          "DTCR": 68.571429,
+          "TAN": 68.571429,
+          "NUKZ": 66.785714,
+          "NLR": 63.214286,
+          "URA": 55.714286,
+          "GRID": 53.214286
+        }
+      }
+    ]
+  },
+  "portfolios": {
+    "current": {
+      "signalDate": "2026-11-25",
+      "entryDate": "2026-10-07",
+      "endDate": "2026-11-25",
+      "scenarios": [
         {
-          "q": 0,
-          "n": 19,
-          "rally": 0.74333,
-          "d2": -17.797335,
-          "total": -21.608452,
-          "vol": 37.26411
+          "id": "offensive",
+          "weights": [
+            {
+              "ticker": "OKTA",
+              "weight": 35
+            },
+            {
+              "ticker": "BE",
+              "weight": 25
+            },
+            {
+              "ticker": "LITE",
+              "weight": 20
+            },
+            {
+              "ticker": "DELL",
+              "weight": 20
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -35.62911,
+            "vol": 94.041843,
+            "mdd": -40.00224,
+            "corrNvda": 0.671139,
+            "betaNvda": 0.598538,
+            "upCapture": 91.197711,
+            "downCapture": 93.298311
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -39.132922,
+            5.756498
+          ],
+          "meanPairCorr": 0.766458,
+          "maxPairCorr": 0.880221,
+          "effectiveNames": 3.773585,
+          "primaryExposures": [
+            {
+              "group": "agent-infra",
+              "weight": 35.0
+            },
+            {
+              "group": "power-grid-generation",
+              "weight": 25.0
+            },
+            {
+              "group": "compute",
+              "weight": 20.0
+            },
+            {
+              "group": "optical-interconnect",
+              "weight": 20.0
+            }
+          ]
         },
         {
-          "q": 1,
-          "n": 19,
-          "rally": 14.376403,
-          "d2": -32.729927,
-          "total": -36.875187,
-          "vol": 67.445611
+          "id": "balanced",
+          "weights": [
+            {
+              "ticker": "OKTA",
+              "weight": 25
+            },
+            {
+              "ticker": "PLTR",
+              "weight": 25
+            },
+            {
+              "ticker": "ANET",
+              "weight": 25
+            },
+            {
+              "ticker": "TEM",
+              "weight": 25
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -17.345074,
+            "vol": 66.493604,
+            "mdd": -23.878567,
+            "corrNvda": 0.592782,
+            "betaNvda": 0.373795,
+            "upCapture": 53.51987,
+            "downCapture": 47.663729
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -20.944305,
+            4.552779
+          ],
+          "meanPairCorr": 0.619545,
+          "maxPairCorr": 0.725166,
+          "effectiveNames": 4.0,
+          "primaryExposures": [
+            {
+              "group": "ai-applications",
+              "weight": 50.0
+            },
+            {
+              "group": "agent-infra",
+              "weight": 25.0
+            },
+            {
+              "group": "optical-interconnect",
+              "weight": 25.0
+            }
+          ]
         },
         {
-          "q": 2,
-          "n": 18,
-          "rally": 27.237844,
-          "d2": -30.286254,
-          "total": -28.366249,
-          "vol": 64.043819
+          "id": "diversifying",
+          "weights": [
+            {
+              "ticker": "AAPL",
+              "weight": 25
+            },
+            {
+              "ticker": "MSFT",
+              "weight": 25
+            },
+            {
+              "ticker": "CRM",
+              "weight": 25
+            },
+            {
+              "ticker": "META",
+              "weight": 25
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -7.317282,
+            "vol": 26.141414,
+            "mdd": -15.39777,
+            "corrNvda": 0.407291,
+            "betaNvda": 0.10097,
+            "upCapture": 5.48654,
+            "downCapture": 11.202284
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -12.087613,
+            5.426233
+          ],
+          "meanPairCorr": 0.393047,
+          "maxPairCorr": 0.576323,
+          "effectiveNames": 4.0,
+          "primaryExposures": [
+            {
+              "group": "agent-infra",
+              "weight": 50.0
+            },
+            {
+              "group": "ai-applications",
+              "weight": 25.0
+            },
+            {
+              "group": "consumer-electronics",
+              "weight": 25.0
+            }
+          ]
         },
         {
-          "q": 3,
-          "n": 19,
-          "rally": 50.398374,
-          "d2": -49.603984,
-          "total": -54.449051,
-          "vol": 94.491272
+          "id": "equal-weight",
+          "weights": [
+            {
+              "ticker": "AAOI",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AAPL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ALAB",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AMD",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AMZN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ANET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ARM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ASML",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AVGO",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "BE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "BKR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CBRS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CEG",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CIEN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "COHR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CRM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CRWV",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "DELL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "DUOL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GDS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GEV",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GLW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GOOG",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "INTC",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "IREN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "KXIAY",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "LITE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "META",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MRVL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MSFT",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MU",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NBIS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NNE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NOK",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NOW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "OKLO",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "OKTA",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ORCL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "PANW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "PLTR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "QCOM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "RBLX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SHOP",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SKHY",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SMR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNAP",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNDK",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNOW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SPCX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "STX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TEM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TSEM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TSM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VNET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VRT",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VST",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "WDC",
+              "weight": 1.7241379310344827
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -33.215264,
+            "vol": 66.079998,
+            "mdd": -36.1021,
+            "corrNvda": 0.717828,
+            "betaNvda": 0.449831,
+            "upCapture": 60.033235,
+            "downCapture": 75.596755
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -36.1021,
+            4.517888
+          ],
+          "meanPairCorr": 0.572589,
+          "maxPairCorr": 0.983726,
+          "effectiveNames": 58.0,
+          "primaryExposures": [
+            {
+              "group": "optical-interconnect",
+              "weight": 17.241379
+            },
+            {
+              "group": "power-grid-generation",
+              "weight": 15.517241
+            },
+            {
+              "group": "agent-infra",
+              "weight": 13.793103
+            },
+            {
+              "group": "neocloud",
+              "weight": 13.793103
+            },
+            {
+              "group": "ai-applications",
+              "weight": 12.068966
+            },
+            {
+              "group": "compute",
+              "weight": 12.068966
+            },
+            {
+              "group": "memory-storage",
+              "weight": 10.344828
+            },
+            {
+              "group": "consumer-electronics",
+              "weight": 5.172414
+            }
+          ]
+        },
+        {
+          "id": "nvda",
+          "weights": [
+            {
+              "ticker": "NVDA",
+              "weight": 100
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -37.1289,
+            "vol": 105.44873,
+            "mdd": -47.138586,
+            "corrNvda": 1.0,
+            "betaNvda": 1.0,
+            "upCapture": 100.0,
+            "downCapture": 100.0
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -47.138586,
+            18.935713
+          ],
+          "meanPairCorr": null,
+          "maxPairCorr": null,
+          "effectiveNames": 1.0,
+          "primaryExposures": [
+            {
+              "group": "compute",
+              "weight": 100.0
+            }
+          ]
         }
       ]
     },
-    "equities": {
-      "n": 58,
-      "spearman": -0.452521,
-      "quartiles": [
+    "holdout": {
+      "signalDate": "2026-10-06",
+      "entryDate": "2026-10-07",
+      "endDate": "2026-11-25",
+      "scenarios": [
         {
-          "q": 0,
-          "n": 15,
-          "rally": 3.536917,
-          "d2": -18.649793,
-          "total": -23.257032,
-          "vol": 56.833614
+          "id": "offensive",
+          "weights": [
+            {
+              "ticker": "LITE",
+              "weight": 35
+            },
+            {
+              "ticker": "OKTA",
+              "weight": 25
+            },
+            {
+              "ticker": "DELL",
+              "weight": 20
+            },
+            {
+              "ticker": "PLTR",
+              "weight": 20
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -34.717827,
+            "vol": 87.493656,
+            "mdd": -40.999889,
+            "corrNvda": 0.677732,
+            "betaNvda": 0.562333,
+            "upCapture": 77.810472,
+            "downCapture": 85.297081
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -39.134971,
+            7.257278
+          ],
+          "meanPairCorr": 0.755318,
+          "maxPairCorr": 0.880221,
+          "effectiveNames": 3.773585,
+          "primaryExposures": [
+            {
+              "group": "optical-interconnect",
+              "weight": 35.0
+            },
+            {
+              "group": "agent-infra",
+              "weight": 25.0
+            },
+            {
+              "group": "ai-applications",
+              "weight": 20.0
+            },
+            {
+              "group": "compute",
+              "weight": 20.0
+            }
+          ]
         },
         {
-          "q": 1,
-          "n": 14,
-          "rally": 18.897253,
-          "d2": -33.748194,
-          "total": -26.712959,
-          "vol": 67.987739
+          "id": "balanced",
+          "weights": [
+            {
+              "ticker": "PLTR",
+              "weight": 25
+            },
+            {
+              "ticker": "OKTA",
+              "weight": 25
+            },
+            {
+              "ticker": "DELL",
+              "weight": 25
+            },
+            {
+              "ticker": "ANET",
+              "weight": 25
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -23.952731,
+            "vol": 74.246921,
+            "mdd": -31.0008,
+            "corrNvda": 0.656361,
+            "betaNvda": 0.462146,
+            "upCapture": 69.023383,
+            "downCapture": 64.806987
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -28.126509,
+            5.807116
+          ],
+          "meanPairCorr": 0.725661,
+          "maxPairCorr": 0.781253,
+          "effectiveNames": 4.0,
+          "primaryExposures": [
+            {
+              "group": "agent-infra",
+              "weight": 25.0
+            },
+            {
+              "group": "ai-applications",
+              "weight": 25.0
+            },
+            {
+              "group": "compute",
+              "weight": 25.0
+            },
+            {
+              "group": "optical-interconnect",
+              "weight": 25.0
+            }
+          ]
         },
         {
-          "q": 2,
-          "n": 14,
-          "rally": 29.43225,
-          "d2": -25.098389,
-          "total": -27.009642,
-          "vol": 69.677099
+          "id": "diversifying",
+          "weights": [
+            {
+              "ticker": "MSFT",
+              "weight": 25
+            },
+            {
+              "ticker": "SNAP",
+              "weight": 25
+            },
+            {
+              "ticker": "META",
+              "weight": 25
+            },
+            {
+              "ticker": "PLTR",
+              "weight": 25
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -12.941785,
+            "vol": 45.664757,
+            "mdd": -24.765863,
+            "corrNvda": 0.630174,
+            "betaNvda": 0.272898,
+            "upCapture": 23.733362,
+            "downCapture": 27.257163
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -19.594653,
+            8.274161
+          ],
+          "meanPairCorr": 0.562892,
+          "maxPairCorr": 0.645342,
+          "effectiveNames": 4.0,
+          "primaryExposures": [
+            {
+              "group": "ai-applications",
+              "weight": 50.0
+            },
+            {
+              "group": "agent-infra",
+              "weight": 25.0
+            },
+            {
+              "group": "consumer-electronics",
+              "weight": 25.0
+            }
+          ]
         },
         {
-          "q": 3,
-          "n": 15,
-          "rally": 56.996763,
-          "d2": -49.603984,
-          "total": -54.449051,
-          "vol": 94.491272
+          "id": "equal-weight",
+          "weights": [
+            {
+              "ticker": "AAOI",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AAPL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ALAB",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AMD",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AMZN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ANET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ARM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ASML",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AVGO",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "BE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "BKR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CBRS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CEG",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CIEN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "COHR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CRM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CRWV",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "DELL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "DUOL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GDS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GEV",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GLW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GOOG",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "INTC",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "IREN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "KXIAY",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "LITE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "META",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MRVL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MSFT",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MU",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NBIS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NNE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NOK",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NOW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "OKLO",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "OKTA",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ORCL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "PANW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "PLTR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "QCOM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "RBLX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SHOP",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SKHY",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SMR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNAP",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNDK",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNOW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SPCX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "STX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TEM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TSEM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TSM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VNET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VRT",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VST",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "WDC",
+              "weight": 1.7241379310344827
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -33.215264,
+            "vol": 66.079998,
+            "mdd": -36.1021,
+            "corrNvda": 0.717828,
+            "betaNvda": 0.449831,
+            "upCapture": 60.033235,
+            "downCapture": 75.596755
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -36.1021,
+            4.517888
+          ],
+          "meanPairCorr": 0.572589,
+          "maxPairCorr": 0.983726,
+          "effectiveNames": 58.0,
+          "primaryExposures": [
+            {
+              "group": "optical-interconnect",
+              "weight": 17.241379
+            },
+            {
+              "group": "power-grid-generation",
+              "weight": 15.517241
+            },
+            {
+              "group": "agent-infra",
+              "weight": 13.793103
+            },
+            {
+              "group": "neocloud",
+              "weight": 13.793103
+            },
+            {
+              "group": "ai-applications",
+              "weight": 12.068966
+            },
+            {
+              "group": "compute",
+              "weight": 12.068966
+            },
+            {
+              "group": "memory-storage",
+              "weight": 10.344828
+            },
+            {
+              "group": "consumer-electronics",
+              "weight": 5.172414
+            }
+          ]
+        },
+        {
+          "id": "nvda",
+          "weights": [
+            {
+              "ticker": "NVDA",
+              "weight": 100
+            }
+          ],
+          "metrics": {
+            "sessions": 35,
+            "total": -37.1289,
+            "vol": 105.44873,
+            "mdd": -47.138586,
+            "corrNvda": 1.0,
+            "betaNvda": 1.0,
+            "upCapture": 100.0,
+            "downCapture": 100.0
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -47.138586,
+            18.935713
+          ],
+          "meanPairCorr": null,
+          "maxPairCorr": null,
+          "effectiveNames": 1.0,
+          "primaryExposures": [
+            {
+              "group": "compute",
+              "weight": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    "publishedUniverse": {
+      "signalDate": "2026-10-30",
+      "entryDate": "2026-11-02",
+      "endDate": "2026-11-25",
+      "scenarios": [
+        {
+          "id": "offensive",
+          "weights": [
+            {
+              "ticker": "LITE",
+              "weight": 35
+            },
+            {
+              "ticker": "OKTA",
+              "weight": 25
+            },
+            {
+              "ticker": "PLTR",
+              "weight": 20
+            },
+            {
+              "ticker": "DELL",
+              "weight": 20
+            }
+          ],
+          "metrics": {
+            "sessions": 17,
+            "total": -14.870579,
+            "vol": 104.655441,
+            "mdd": -21.018959,
+            "corrNvda": 0.772576,
+            "betaNvda": 0.539019,
+            "upCapture": 61.635344,
+            "downCapture": 58.383085
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -20.308703,
+            6.823988
+          ],
+          "meanPairCorr": 0.770179,
+          "maxPairCorr": 0.954756,
+          "effectiveNames": 3.773585,
+          "primaryExposures": [
+            {
+              "group": "optical-interconnect",
+              "weight": 35.0
+            },
+            {
+              "group": "agent-infra",
+              "weight": 25.0
+            },
+            {
+              "group": "ai-applications",
+              "weight": 20.0
+            },
+            {
+              "group": "compute",
+              "weight": 20.0
+            }
+          ]
+        },
+        {
+          "id": "balanced",
+          "weights": [
+            {
+              "ticker": "PLTR",
+              "weight": 25
+            },
+            {
+              "ticker": "OKTA",
+              "weight": 25
+            },
+            {
+              "ticker": "TEM",
+              "weight": 25
+            },
+            {
+              "ticker": "SNAP",
+              "weight": 25
+            }
+          ],
+          "metrics": {
+            "sessions": 17,
+            "total": -9.22546,
+            "vol": 73.139419,
+            "mdd": -16.861324,
+            "corrNvda": 0.70296,
+            "betaNvda": 0.342755,
+            "upCapture": 32.848764,
+            "downCapture": 33.093506
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -15.908028,
+            7.946737
+          ],
+          "meanPairCorr": 0.608227,
+          "maxPairCorr": 0.796609,
+          "effectiveNames": 4.0,
+          "primaryExposures": [
+            {
+              "group": "ai-applications",
+              "weight": 50.0
+            },
+            {
+              "group": "agent-infra",
+              "weight": 25.0
+            },
+            {
+              "group": "consumer-electronics",
+              "weight": 25.0
+            }
+          ]
+        },
+        {
+          "id": "diversifying",
+          "weights": [
+            {
+              "ticker": "MSFT",
+              "weight": 25
+            },
+            {
+              "ticker": "CRM",
+              "weight": 25
+            },
+            {
+              "ticker": "AAPL",
+              "weight": 25
+            },
+            {
+              "ticker": "SNAP",
+              "weight": 25
+            }
+          ],
+          "metrics": {
+            "sessions": 17,
+            "total": -4.588231,
+            "vol": 42.401542,
+            "mdd": -14.585111,
+            "corrNvda": 0.509415,
+            "betaNvda": 0.143997,
+            "upCapture": 9.944807,
+            "downCapture": 12.74598
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -9.899709,
+            5.895073
+          ],
+          "meanPairCorr": 0.492569,
+          "maxPairCorr": 0.696107,
+          "effectiveNames": 4.0,
+          "primaryExposures": [
+            {
+              "group": "agent-infra",
+              "weight": 50.0
+            },
+            {
+              "group": "consumer-electronics",
+              "weight": 50.0
+            }
+          ]
+        },
+        {
+          "id": "equal-weight",
+          "weights": [
+            {
+              "ticker": "AAOI",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AAPL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ALAB",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AMD",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AMZN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ANET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ARM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ASML",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "AVGO",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "BE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "BKR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CBRS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CEG",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CIEN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "COHR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CRM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "CRWV",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "DELL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "DUOL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GDS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GEV",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GLW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "GOOG",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "INTC",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "IREN",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "KXIAY",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "LITE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "META",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MRVL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MSFT",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "MU",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NBIS",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NNE",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NOK",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "NOW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "OKLO",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "OKTA",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "ORCL",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "PANW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "PLTR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "QCOM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "RBLX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SHOP",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SKHY",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SMR",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNAP",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNDK",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SNOW",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "SPCX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "STX",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TEM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TSEM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "TSM",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VNET",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VRT",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "VST",
+              "weight": 1.7241379310344827
+            },
+            {
+              "ticker": "WDC",
+              "weight": 1.7241379310344827
+            }
+          ],
+          "metrics": {
+            "sessions": 17,
+            "total": -14.518779,
+            "vol": 86.521315,
+            "mdd": -20.430655,
+            "corrNvda": 0.774491,
+            "betaNvda": 0.446725,
+            "upCapture": 58.946693,
+            "downCapture": 57.83033
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -18.141897,
+            4.426096
+          ],
+          "meanPairCorr": 0.642818,
+          "maxPairCorr": 0.993473,
+          "effectiveNames": 58.0,
+          "primaryExposures": [
+            {
+              "group": "optical-interconnect",
+              "weight": 17.241379
+            },
+            {
+              "group": "power-grid-generation",
+              "weight": 15.517241
+            },
+            {
+              "group": "agent-infra",
+              "weight": 13.793103
+            },
+            {
+              "group": "neocloud",
+              "weight": 13.793103
+            },
+            {
+              "group": "ai-applications",
+              "weight": 12.068966
+            },
+            {
+              "group": "compute",
+              "weight": 12.068966
+            },
+            {
+              "group": "memory-storage",
+              "weight": 10.344828
+            },
+            {
+              "group": "consumer-electronics",
+              "weight": 5.172414
+            }
+          ]
+        },
+        {
+          "id": "nvda",
+          "weights": [
+            {
+              "ticker": "NVDA",
+              "weight": 100
+            }
+          ],
+          "metrics": {
+            "sessions": 17,
+            "total": -26.111056,
+            "vol": 150.002675,
+            "mdd": -39.266534,
+            "corrNvda": 1.0,
+            "betaNvda": 1.0,
+            "upCapture": 100.0,
+            "downCapture": 100.0
+          },
+          "phaseReturns": [
+            null,
+            null,
+            -37.874889,
+            18.935713
+          ],
+          "meanPairCorr": null,
+          "maxPairCorr": null,
+          "effectiveNames": 1.0,
+          "primaryExposures": [
+            {
+              "group": "compute",
+              "weight": 100.0
+            }
+          ]
         }
       ]
     }
+  },
+  "parameters": {
+    "benchmark": "NVDA",
+    "annualization": 252,
+    "minRiskDays": 40,
+    "minDirectionDays": 10,
+    "liquidityDays": 20,
+    "minMedianDollarVolume": 5000000,
+    "rankingWeights": {
+      "offensive": {
+        "upCapture": 0.35,
+        "phase2": 0.35,
+        "downCapture": 0.15,
+        "mdd": 0.15
+      },
+      "balanced": {
+        "upCapture": 0.2,
+        "phase2": 0.2,
+        "downCapture": 0.35,
+        "mdd": 0.25
+      },
+      "diversifying": {
+        "corrNvda": 0.4,
+        "vol": 0.25,
+        "downCapture": 0.25,
+        "upCapture": 0.1
+      }
+    },
+    "maxPerGroup": 2,
+    "maxAbsPairCorr": 0.85,
+    "weightTemplates": {
+      "offensive": [
+        35,
+        25,
+        20,
+        20
+      ],
+      "balanced": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "diversifying": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    "rankSlots": 8,
+    "recentRiskDays": 60
+  },
+  "stability": [
+    {
+      "id": "offensive",
+      "fullTop": [
+        "OKTA",
+        "BE",
+        "LITE",
+        "DELL",
+        "PLTR",
+        "NBIS",
+        "MRVL",
+        "AMD"
+      ],
+      "recentTop": [
+        "BE",
+        "ALAB",
+        "OKTA",
+        "AMD",
+        "COHR",
+        "LITE",
+        "DELL",
+        "MRVL"
+      ],
+      "overlapCount": 6,
+      "topCount": 8,
+      "spearman": 0.956054,
+      "count": 58
+    },
+    {
+      "id": "balanced",
+      "fullTop": [
+        "OKTA",
+        "PLTR",
+        "MSFT",
+        "ANET",
+        "PANW",
+        "TEM",
+        "SNAP",
+        "META"
+      ],
+      "recentTop": [
+        "OKTA",
+        "MSFT",
+        "SPCX",
+        "PLTR",
+        "ANET",
+        "TEM",
+        "PANW",
+        "META"
+      ],
+      "overlapCount": 7,
+      "topCount": 8,
+      "spearman": 0.915862,
+      "count": 58
+    },
+    {
+      "id": "diversifying",
+      "fullTop": [
+        "AAPL",
+        "MSFT",
+        "CRM",
+        "AMZN",
+        "META",
+        "DUOL",
+        "PANW",
+        "NOW"
+      ],
+      "recentTop": [
+        "AAPL",
+        "CRM",
+        "MSFT",
+        "PANW",
+        "DUOL",
+        "AMZN",
+        "META",
+        "RBLX"
+      ],
+      "overlapCount": 7,
+      "topCount": 8,
+      "spearman": 0.981667,
+      "count": 58
+    }
+  ],
+  "shortPhase": {
+    "firstDate": "2026-11-23",
+    "firstDay": {
+      "n": 78,
+      "median": 9.511349,
+      "positiveCount": 78,
+      "aboveNvdaCount": 0,
+      "nvdaReturn": 31.482514
+    },
+    "followingDays": {
+      "n": 78,
+      "median": -5.839468,
+      "positiveCount": 11,
+      "aboveNvdaCount": 61,
+      "nvdaReturn": -9.542563
+    },
+    "firstDayWinners": 78,
+    "firstDayWinnersStillPositive": 67,
+    "firstDayWinnersLowerAfterward": 67,
+    "nvdaRetained": 60.146761
   }
 }

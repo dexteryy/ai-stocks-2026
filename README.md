@@ -1,84 +1,67 @@
-# AI Equity Field Notes: Three Market Phases, 2026
+# AI Equity Field Notes
 
-An interactive, bilingual (Chinese and English) research page comparing 78 AI-related US-traded stocks, ADRs, and ETFs with NVIDIA across three market phases.
+A bilingual research page comparing 78 AI-related US-traded stocks, ADRs, and ETFs with NVIDIA across four market phases. The analysis covers upside response, drawdown, security selection, and portfolio simulations.
 
-Live site: https://ai-stocks-2026.dexmage.com
+[Live site](https://ai-stocks-2026.dexmage.com)
 
 ## Explore
 
-- Chinese for Chinese-language devices, English for other device languages, and Chinese when no language is available.
-- A header language switch that remembers the explicit choice in local storage and preserves active filters and selections.
-- Header links to the GitHub repository and the author on X.
-- A concise overview of the three common observation windows.
-- Daily closing paths and simplified phase-endpoint paths for all 78 securities, sharing category filters, date windows, and normalization.
-- Endpoint tooltips snap only to plotted observations; later listings keep their actual start dates.
-- Eight overlapping categories; each security appears once in the full universe.
-- All category memberships are preserved in filtering, details, and CSV exports.
-- A shared chart/table explorer with search, sorting, relative returns, and multi-selection.
-- A dedicated comparison view for selected securities and NVIDIA.
-- Full-universe research: category medians, rebound and subsequent return scatterplots, ETF-excluded quartiles, date-sensitive leadership, and retained rebound profits.
-- A comparison against the October 30 snapshot within phase 3, using the same comparable securities and adjusted price histories at both dates.
-- CSV export of public market metrics.
+- Daily closing paths and phase endpoints share the same date windows and starting value of 100.
+- The explorer supports overlapping categories, ticker and name search, sorting, absolute returns, and percentage-point differences versus NVDA.
+- Select securities to compare their curves against NVIDIA. Each security has a detail view with daily risk metrics.
+- Analysis shows market breadth, category medians, an interactive risk and return scatterplot, separate stock and ETF screens, and fixed-unit allocation simulations.
+- CSV export includes all four phase returns, date boundaries, returns and risk metrics.
+- The page follows the device language in Chinese or English. The explicit language switch preserves active controls and is saved locally.
 
 ## Run locally
 
-Requires Node.js 22 or later. No third-party runtime or build dependencies are required.
+Requires Node.js 22 or later. There are no third-party build or runtime dependencies.
 
 ```sh
 npm test
 ```
 
-Open `dist/index.html` directly in a browser. It contains all styles, scripts, text, and public market data, and can be shared as a single offline file.
+Open `dist/index.html` directly in a browser. Styles, scripts, translations, market data, and analysis are embedded in the file.
 
-For a local HTTP preview:
+## Deploy
 
-```sh
-python3 -m http.server 8080 --directory dist
-```
+Cloudflare Pages uses `main` for production, runs `npm test`, and serves `dist` at `ai-stocks-2026.dexmage.com`.
 
-## Build and deploy
+## Data and phases
 
-```sh
-npm run build
-npm run verify
-```
+The snapshot ends at the November 25, 2026 US regular-session close. Every phase uses common closing prices, and its daily returns begin after the start close.
 
-Cloudflare Pages configuration:
+| Phase | Starting close | Ending close | Daily returns |
+| --- | --- | --- | ---: |
+| 1. Initial pullback | June 30 | July 29 | 20 |
+| 2. Summer-to-fall rebound | July 29 | October 6 | 48 |
+| 3. Deep drawdown | October 6 | November 20 | 33 |
+| 4. Late-November rebound | November 20 | November 25 | 3 |
 
-- Production branch: `main`
-- Build command: `npm test`
-- Build output directory: `dist`
-- Custom domain: `ai-stocks-2026.dexmage.com`
+The November 23 session is the first observation in phase 4. Its gains are measured from the November 20 close. Missing starting prices remain missing in the table, and later listings are rebased at the first available close in charts. Phase breadth and category medians use securities with prices at both endpoints. Category memberships overlap.
+
+Closing prices are adjusted prices from [Stock Analysis historical data](https://stockanalysis.com/stocks/nvda/history/), which attributes them to S&P Global Market Intelligence. Listed closing prices were cross-checked against [Nasdaq historical quotes](https://www.nasdaq.com/market-activity/stocks/nvda/historical). KXIAY is an OTC ADR with a [Deutsche Bank depositary quote](https://adr.db.com/drwebrebrand/dr-universe/dr_details.html?identifier=12388).
+
+## Research methodology
+
+Volatility is the sample standard deviation of paired available daily returns times the square root of 252. Closing drawdown is the largest loss from a running closing-price peak. Correlation is Pearson correlation over paired daily returns. Beta is the covariance with NVDA divided by NVDA's daily return variance. Up-day and down-day capture divide the security's mean return by NVDA's mean return on dates when NVDA rose or fell, respectively.
+
+The screens rank stocks and ADRs separately from ETFs. Eligibility requires both phase 2 endpoints, at least 40 paired returns with NVDA including at least 10 in each direction, and 20 observed daily traded-value estimates with a median of at least USD 5 million. A score is a weighted average of percentile ranks within the eligible peer group. The page exposes the weights. Risk-window sensitivity uses the latest 60 sessions with phase 2 returns held fixed.
+
+The allocations use the first four qualifying stocks or ADRs in rank order, at most two members of any shared category, and absolute pairwise daily correlation of at most 0.85 in the screening window. The upside weighting is 35/25/20/20 percent. Balanced and diversification allocations start equally weighted. The baselines are all eligible stocks and ADRs assigned equal initial weights and a standalone NVDA comparison. Initial weights are converted to fixed units. Simulated paths allow weights to drift with prices.
+
+The same-sample replay applies weights selected at the November 25 close to the October 7 to November 25 evaluation period. The earlier-information holdout uses the October 6 signal and October 7 simulated entry, with the currently curated universe. A shorter check uses the October 30 signal after the universe was fixed and November 2 entry. The evaluations overlap and the ranking rules were designed in hindsight. All simulations use adjusted closing prices and omit trading costs, slippage, and taxes.
 
 ## Repository layout
 
-- `src/page.html`: page template.
-- `src/app.js`: filtering, charts, selection, and export behavior.
-- `src/styles.css`: responsive and print styles.
-- `src/content.json` and `src/content.en.json`: complete Chinese and English copy, including security names and accessibility labels, serialized with ASCII escapes.
-- `src/i18n.js`: language selection and fault-tolerant local preference storage.
-- `src/market-data.json`: allowlisted public prices and derived metrics.
-- `src/research.json`: aggregate statistics independently checked against the embedded prices and metrics.
-- `scripts/build.mjs`: dependency-free standalone HTML build.
-- `scripts/verify.mjs`: data, privacy-boundary, and build-output checks.
-- `public/`: static hosting headers and a 404 page.
-
-## Data and interpretation
-
-The report is a historical snapshot through the November 25, 2026 US regular-session close. The common windows are June 30 to July 29, July 29 to September 22, and September 22 to November 25. The 18 added sessions since the October 30 snapshot all fall within phase 3.
-
-The historical segment through October 30 uses Futu OpenD forward-adjusted prices for 77 securities and Yahoo Finance adjusted closes for KXIAY, an OTC ADR. The later segment uses S&P Global Market Intelligence adjusted closes via [Stock Analysis](https://stockanalysis.com/). The October 30 overlap aligns the price scales. Earlier prices for SOXX and SNDK were rebased for splits, while AAPL, BKR, CEG, GLW, MSFT, and VRT were rebased for cash distributions. Listed closes for the added sessions were cross-checked against Nasdaq historical quotes, and KXIAY's November 25 close was checked against the ADR depositary's quote. Returns are adjusted price changes and exclude transaction costs and taxes.
-
-Annualized volatility uses the sample standard deviation of available close-to-close daily returns through November 25, multiplied by the square root of 252. Phase 3 maximum drawdown uses available closes from September 22 onward and measures the deepest decline from the running peak. Rebound profit retained is `(final close - July 29 close) / (September 22 close - July 29 close)` when the denominator is positive. The historical October return in details and CSV exports measures the September 30 close to the October 30 close.
-
-Research uses 75 complete histories; LYTE, NCLD, and SKHY remain available in the explorer but are excluded from full-cycle rankings. The stock/ADR-only robustness view has 58 securities. Category memberships overlap, and ETFs may hold sampled companies. Category and quartile medians are not portfolio returns. Rank correlations describe one historical sample and do not imply causality. The alternate date split uses July 31 instead of July 29.
-
-Later-listed securities retain missing values for incomplete windows. Their overview curves start at the first available close, visibly marked as a different baseline. The sample is curated and is not an exhaustive AI equity index. Historical performance is not a forecast or personalized investment advice.
+- `src/page.html`, `src/styles.css` and `src/app.js` render the explorer and price charts.
+- `src/research.js` renders the quantitative analysis and allocation dashboard.
+- `src/content.json` and `src/content.en.json` contain Chinese and English labels and copy.
+- `src/market-data.json` contains public prices, traded-value estimates, and derived metrics.
+- `src/research.json` contains aggregate research, screens, and simulations.
+- `scripts/build.mjs` and `scripts/verify.mjs` build and verify the standalone page.
+- `public/` contains static hosting headers and the 404 page.
 
 ## Public data boundary
 
-Only public security names, category memberships, prices, dates, and calculated market metrics are included. There are no brokerage accounts, position quantities, position market values, portfolio weights, cost bases, credentials, analytics trackers, or external runtime requests.
-
-Only the selected language is saved locally under `ai-equity-language`; it is never sent to a server. Blocked browser storage does not prevent switching languages.
-
-The build reads only the public source files in this repository. It does not require or access any brokerage account or private report.
+The page contains public security metadata, market observations, calculated metrics, and illustrative model weights. It has no brokerage or account records, personal holdings, credentials, trackers, or external runtime requests. The selected language is stored only on the device.
