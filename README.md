@@ -1,6 +1,6 @@
 # AI Equity Field Notes: Three Market Phases, 2026
 
-An interactive, bilingual (Chinese and English) research page comparing 78 AI-related US-traded stocks, ADRs, and ETFs with NVIDIA across two drawdowns and an intervening rebound.
+An interactive, bilingual (Chinese and English) research page comparing 78 AI-related US-traded stocks, ADRs, and ETFs with NVIDIA across three market phases.
 
 Live site: https://ai-stocks-2026.dexmage.com
 
@@ -16,7 +16,8 @@ Live site: https://ai-stocks-2026.dexmage.com
 - All category memberships are preserved in filtering, details, and CSV exports.
 - A shared chart/table explorer with search, sorting, relative returns, and multi-selection.
 - A dedicated comparison view for selected securities and NVIDIA.
-- Full-universe research: category medians, rebound/decline scatterplots, ETF-excluded quartiles, date-sensitive leadership, and retained rebound profits.
+- Full-universe research: category medians, rebound and subsequent return scatterplots, ETF-excluded quartiles, date-sensitive leadership, and retained rebound profits.
+- A comparison against the October 30 snapshot within phase 3, using the same comparable securities and adjusted price histories at both dates.
 - CSV export of public market metrics.
 
 ## Run locally
@@ -64,11 +65,11 @@ Cloudflare Pages configuration:
 
 ## Data and interpretation
 
-The report is a fixed historical snapshot, not a live market feed. All 78 securities use complete regular-session closing prices through October 30, 2026. The common windows are June 30 to July 29, July 29 to September 22, and September 22 to October 30.
+The report is a historical snapshot through the November 25, 2026 US regular-session close. The common windows are June 30 to July 29, July 29 to September 22, and September 22 to November 25. The 18 added sessions since the October 30 snapshot all fall within phase 3.
 
-77 securities use forward-adjusted Futu OpenD daily prices. KXIAY is an OTC ADR and uses Yahoo Finance adjusted closes (including the reported 3-for-1 split on October 9) because Futu does not supply its OTC history. The closing date is not a claim about the time of the last executable trade. Returns are price changes, not exact dividend-reinvestment total returns, and exclude transaction costs and taxes.
+The historical segment through October 30 uses Futu OpenD forward-adjusted prices for 77 securities and Yahoo Finance adjusted closes for KXIAY, an OTC ADR. The later segment uses S&P Global Market Intelligence adjusted closes via [Stock Analysis](https://stockanalysis.com/). The October 30 overlap aligns the price scales. Earlier prices for SOXX and SNDK were rebased for splits, while AAPL, BKR, CEG, GLW, MSFT, and VRT were rebased for cash distributions. Listed closes for the added sessions were cross-checked against Nasdaq historical quotes, and KXIAY's November 25 close was checked against the ADR depositary's quote. Returns are adjusted price changes and exclude transaction costs and taxes.
 
-Annualized volatility uses the sample standard deviation of available close-to-close daily returns through October 30, multiplied by the square root of 252. Phase-3 maximum drawdown includes every close from September 22 onward and measures losses from the running peak. Rebound profit retained is `(final close - July 29 close) / (September 22 close - July 29 close)` when the denominator is positive.
+Annualized volatility uses the sample standard deviation of available close-to-close daily returns through November 25, multiplied by the square root of 252. Phase 3 maximum drawdown uses available closes from September 22 onward and measures the deepest decline from the running peak. Rebound profit retained is `(final close - July 29 close) / (September 22 close - July 29 close)` when the denominator is positive. The historical October return in details and CSV exports measures the September 30 close to the October 30 close.
 
 Research uses 75 complete histories; LYTE, NCLD, and SKHY remain available in the explorer but are excluded from full-cycle rankings. The stock/ADR-only robustness view has 58 securities. Category memberships overlap, and ETFs may hold sampled companies. Category and quartile medians are not portfolio returns. Rank correlations describe one historical sample and do not imply causality. The alternate date split uses July 31 instead of July 29.
 

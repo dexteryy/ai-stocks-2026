@@ -20,14 +20,23 @@ assert.deepEqual(Object.keys(data).sort(), ['asOf', 'assets', 'dates', 'endDate'
 const allowed = ['ticker', 'name', 'groups', 'kind', 'priceDate', 'd1', 'rally', 'd2', 'retainedRally', 'oct', 'total', 'v5', 'v10', 'days10', 'days20', 'vol', 'mdd2', 'monthD1', 'monthRally', 'repair'].sort();
 assert.equal(data.assets.length, 78);
 assert.equal(new Set(data.assets.map(a => a.ticker)).size, data.assets.length);
-assert.equal(data.dates.length, 87);
 assert.deepEqual(data.dates, [...new Set(data.dates)].sort());
+assert.ok(data.dates.includes('2026-11-25'), 'Include the November 25 US close');
+const exchangeHolidays = new Set(['2026-07-03', '2026-09-07', '2026-11-26']);
+const tradingDates = [];
+const day = new Date('2026-06-30');
+while (day <= new Date(data.endDate)) {
+  const iso = day.toISOString().slice(0, 10);
+  if (day.getUTCDay() % 6 !== 0 && !exchangeHolidays.has(iso)) tradingDates.push(iso);
+  day.setUTCDate(day.getUTCDate() + 1);
+}
+assert.deepEqual(data.dates, tradingDates, 'Include each US trading session in the report window');
 assert.deepEqual(Object.keys(data.series).sort(), data.assets.map(a => a.ticker).sort());
 const windows = [
   ['2026-06-30', '2026-07-29', 'd1'],
   ['2026-07-29', '2026-09-22', 'rally'],
-  ['2026-09-22', '2026-10-30', 'd2'],
-  ['2026-06-30', '2026-10-30', 'total'],
+  ['2026-09-22', data.endDate, 'd2'],
+  ['2026-06-30', data.endDate, 'total'],
   ['2026-09-30', '2026-10-30', 'oct'],
   ['2026-07-29', '2026-08-05', 'v5'],
   ['2026-07-29', '2026-08-12', 'v10'],

@@ -13,7 +13,8 @@ const pct=(v,d=1)=>v==null?'\u2014':`${v>=0?'+':''}${v.toFixed(d)}%`;
 const plain=(v,d=1)=>v==null?'\u2014':`${v.toFixed(d)}%`;
 const signed=(v,mode='absolute')=>v==null?'\u2014':`${v>=0?'+':''}${v.toFixed(1)}${mode==='absolute'?'%':''}`;
 const sign=v=>v==null?'':v>=0?'positive':'negative';
-const getCopy=path=>path.split('.').reduce((v,k)=>v[k],copy);
+const fillCopy=(value,tokens)=>value.replace(/\{(\w+)\}/g,(_,key)=>tokens[key]);
+const getCopy=path=>fillSnapshot(path.split('.').reduce((v,k)=>v[k],copy));
 const groupKeys=Object.keys(translations.zh.groups);
 const assetName=a=>copy.assetNames[a.ticker];
 const palette=['#4d7999','#288779','#bd8050','#548c9e','#708749','#b86c60','#a18b40','#7d8170'];
@@ -23,11 +24,25 @@ const colors={NVDA:'#172b2c',MSFT:'#197b9e',PLTR:'#1b8e72',LITE:'#216f99',SNDK:'
 const comparePalette=['#147c69','#bd6b43','#2c78a1','#88649a','#ad913d','#547d48','#b9547e','#6e6e9e'];
 const colorFor=(t,i=0)=>t==='NVDA'?colors.NVDA:comparePalette[Math.max(0,i-1)%comparePalette.length];
 const windows=[['2026-06-30',dataset.endDate],['2026-06-30','2026-07-29'],['2026-07-29','2026-09-22'],['2026-09-22',dataset.endDate]];
+const previousEnd='2026-10-30';
+const shortDate=date=>date.slice(5).split('-').map(Number).join('/');
+const dateFormat=(date,options)=>new Intl.DateTimeFormat(language==='zh'?'zh-CN':'en-US',{...options,timeZone:'UTC'}).format(new Date(date));
+function snapshotTokens(){
+  const end=dataset.endDate;
+  return {
+    endISO:end,endShort:shortDate(end),endDotted:end.slice(5).replace('-','.'),
+    endLong:dateFormat(end,{year:'numeric',month:'long',day:'numeric'}),
+    endDay:dateFormat(end,{month:'long',day:'numeric'}),
+    endMonth:language==='zh'?Number(end.slice(5,7))+' \u6708':dateFormat(end,{month:'long'}),year:end.slice(0,4)
+  };
+}
+let snapshotCopy;
+const fillSnapshot=value=>fillCopy(value,snapshotCopy);
 const returnKeys=['d1','rally','d2','total'];
 const periodButtons=(prefix,active)=>copy.periodNames.map((name,i)=>`<button type="button" data-period="${i}" aria-pressed="${active===i}">${esc(name)}</button>`).join('');
 const searchMatches=(a,text)=>{const terms=text.toLowerCase().split(/[,\uFF0C;\uFF1B\s]+/).filter(Boolean);return !terms.length||terms.some(term=>byTicker[term.toUpperCase()]?a.ticker===term.toUpperCase():`${a.ticker} ${translations.zh.assetNames[a.ticker]} ${translations.en.assetNames[a.ticker]} ${a.groups.map(g=>translations.zh.groups[g]+' '+translations.en.groups[g]).join(' ')}`.toLowerCase().includes(term));};
 const benchmarkFirst=list=>[...list].sort((a,b)=>a.ticker==='NVDA'?-1:b.ticker==='NVDA'?1:a.ticker.localeCompare(b.ticker));
-function renderPhases(){q('#phase-grid').innerHTML=copy.phaseNames.map((name,i)=>`<article class="phase"><div><span class="phase-index">PHASE 0${i+1}</span><h3>${esc(name)}</h3><time>${esc(copy.phaseRanges[i])}</time></div><div class="phase-value ${sign([nvda.d1,nvda.rally,nvda.d2][i])}">${pct([nvda.d1,nvda.rally,nvda.d2][i])}<small>NVDA</small></div></article>`).join('');}
+function renderPhases(){q('#phase-grid').innerHTML=copy.phaseNames.map((name,i)=>`<article class="phase"><div><span class="phase-index">PHASE 0${i+1}</span><h3>${esc(name)}</h3><time datetime="${windows[i+1][1]}">${esc(fillSnapshot(copy.phaseRanges[i]))}</time></div><div class="phase-value ${sign([nvda.d1,nvda.rally,nvda.d2][i])}">${pct([nvda.d1,nvda.rally,nvda.d2][i])}<small>NVDA</small></div></article>`).join('');}
 
 const geometries={};
 function renderLineChart(prefix,tickers,period,useGroups){
@@ -54,7 +69,7 @@ function renderLineChart(prefix,tickers,period,useGroups){
   windows.slice(1).forEach(([a,b],i)=>{
     const left=Math.max(margin.l,xx(a)),right=Math.min(w-margin.r,xx(b));
     if(right<=left)return;
-    const color=i===1?'#137c70':'#b85e47';
+    const color=['#b85e47','#137c70','#4d7999'][i];
     out+=`<rect x="${left}" y="28" width="${right-left}" height="${h-margin.b-28}" fill="${color}" opacity=".045"/><line x1="${left}" y1="49" x2="${right}" y2="49" stroke="${color}" opacity=".3"/><text x="${(left+right)/2}" y="42" text-anchor="middle" class="stage-label" fill="${color}">${esc((w<600?copy.stageNarrow:copy.stageLabels)[i])}</text>`;
     if(left>margin.l)out+=`<line x1="${left}" y1="49" x2="${left}" y2="${h-margin.b}" stroke="${color}" opacity=".17" stroke-dasharray="3 4"/>`;
   });
@@ -152,12 +167,12 @@ function renderMatrix(){
   const unit=dataMode==='absolute'?'%':copy.relativeUnit;
   const max=Math.max(100,...filtered.flatMap(a=>returnKeys.map(k=>Math.abs(valueFor(a,k)||0))));
   const bound=Math.ceil(max/20)*20;
-  const head=`<div class="matrix-head matrix-row"><div class="matrix-asset">${esc(copy.columns[0])}<small>${esc(unit)}</small></div>${returnKeys.map((k,i)=>`<div class="matrix-heading"><button type="button" data-sort="${k}">${esc(copy.matrixHead[i])}<span>${sortKey===k?(sortDirection===1?'\u2191':'\u2193'):'\u2195'}</span></button><small>${esc(copy.matrixDates[i])}</small><div class="matrix-axis"><span>-${bound}</span><span>0</span><span>+${bound}</span></div></div>`).join('')}</div>`;
+  const head=`<div class="matrix-head matrix-row"><div class="matrix-asset">${esc(copy.columns[0])}<small>${esc(unit)}</small></div>${returnKeys.map((k,i)=>`<div class="matrix-heading"><button type="button" data-sort="${k}">${esc(copy.matrixHead[i])}<span>${sortKey===k?(sortDirection===1?'\u2191':'\u2193'):'\u2195'}</span></button><small>${esc(fillSnapshot(copy.matrixDates[i]))}</small><div class="matrix-axis"><span>-${bound}</span><span>0</span><span>+${bound}</span></div></div>`).join('')}</div>`;
   q('#comparison-matrix').innerHTML=head+(filtered.length?filtered.map(a=>`<div class="matrix-row ${a.ticker==='NVDA'?'benchmark-row':''} ${chosen.has(a.ticker)?'is-selected':''}"><div class="matrix-asset">${selectionBox(a)}${assetLabel(a)}</div>${returnKeys.map(k=>{const v=valueFor(a,k),width=v==null?0:Math.abs(v)/bound*44;return `<div class="matrix-cell"><span class="matrix-zero"></span>${v==null?'':`<i class="matrix-bar ${v>=0?'gain':'loss'}" style="left:${v>=0?50:50-width}%;width:${width}%"></i>`}<span class="matrix-value ${sign(v)}" style="${v==null?'left:50%;transform:translateX(-50%)':v>=0?`left:calc(${50+width}% + 5px)`:`right:calc(${50+width}% + 5px)`}">${signed(v,dataMode)}</span></div>`;}).join('')}</div>`).join(''):`<p class="no-results">${esc(copy.noResults)}</p>`);
 }
 function renderTable(){
   const keys=['ticker',...returnKeys,'vol'];
-  q('#table-head').innerHTML='<th class="check-cell"></th>'+keys.map((k,i)=>`<th scope="col" aria-sort="${sortKey===k?(sortDirection===1?'ascending':'descending'):'none'}"><button type="button" data-sort="${k}" title="${esc(copy.columnTitles[i])}">${esc(copy.columns[i])}<span class="sort-indicator">${sortKey===k?(sortDirection===1?'\u2191':'\u2193'):'\u2195'}</span></button></th>`).join('');
+  q('#table-head').innerHTML='<th class="check-cell"></th>'+keys.map((k,i)=>`<th scope="col" aria-sort="${sortKey===k?(sortDirection===1?'ascending':'descending'):'none'}"><button type="button" data-sort="${k}" title="${esc(fillSnapshot(copy.columnTitles[i]))}">${esc(copy.columns[i])}<span class="sort-indicator">${sortKey===k?(sortDirection===1?'\u2191':'\u2193'):'\u2195'}</span></button></th>`).join('');
   q('#table-body').innerHTML=filtered.length?filtered.map(a=>`<tr class="${a.ticker==='NVDA'?'benchmark-row':''} ${chosen.has(a.ticker)?'is-selected':''}"><td class="check-cell">${selectionBox(a)}</td><td>${assetLabel(a)}<span class="asset-category">${esc(groupLabels(a))}</span></td>${keys.slice(1).map(k=>`<td class="numeric-cell ${k==='vol'?'':sign(valueFor(a,k))}">${k==='vol'?plain(a[k]):signed(valueFor(a,k),dataMode)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="7" class="no-results">${esc(copy.noResults)}</td></tr>`;
 }
 function renderSelection(){
@@ -198,33 +213,75 @@ q('#compare-close').addEventListener('click',()=>q('#compare-dialog').close());
 
 let researchSample='all';
 const completeAssets=assets.filter(a=>a.total!=null&&a.d1!=null&&a.rally!=null&&a.d2!=null);
+const [studyStart,firstTrough,reboundEnd]=windows.slice(1).map(([start])=>start);
+const comparisonIndices=[studyStart,firstTrough,reboundEnd,previousEnd,dataset.endDate].map(date=>dataset.dates.indexOf(date));
+const median=values=>{
+  const sorted=[...values].sort((a,b)=>a-b),middle=Math.floor(sorted.length/2);
+  return (sorted[middle]+sorted[Math.floor((sorted.length-1)/2)])/2;
+};
+const sinceOct30=Object.fromEntries(completeAssets.map(a=>{
+  const [first,trough,rebound,previous,latest]=comparisonIndices.map(i=>dataset.series[a.ticker][i]);
+  return [a.ticker,{
+    change:(latest/previous-1)*100,
+    previousTotal:(previous/first-1)*100,
+    previousPhase3:(previous/rebound-1)*100,
+    previousRetention:rebound>trough?(previous-trough)/(rebound-trough)*100:null
+  }];
+}));
+const allChanges=Object.values(sinceOct30);
+const nvdaChange=sinceOct30.NVDA;
+const rankedAddedReturns=Object.entries(sinceOct30).sort(([,a],[,b])=>b.change-a.change);
+const previousLeaders=completeAssets.filter(a=>a.d1>nvda.d1&&a.rally>nvda.rally&&sinceOct30[a.ticker].previousPhase3>nvdaChange.previousPhase3).map(a=>a.ticker);
+const categories=research.categories.map(c=>({
+  ...c,addedMedian:median(completeAssets.filter(a=>a.groups.includes(c.group)).map(a=>sinceOct30[a.ticker].change))
+}));
+const rankedCategories=[...categories].sort((a,b)=>b.total-a.total);
+const rankedChanges=[...categories].sort((a,b)=>b.addedMedian-a.addedMedian);
+const retentionTickers=['NVDA','TEM','SNDK','LITE','CRWV','KXIAY'];
 function researchTokens(){
-  const category=Object.fromEntries(research.categories.map(c=>[c.group,c]));
   const quartiles=research.samples[researchSample].quartiles;
-  const low=quartiles[0],high=quartiles[3],msft=byTicker.MSFT,tem=byTicker.TEM,sndk=byTicker.SNDK;
+  const low=quartiles[0],high=quartiles[3],tem=byTicker.TEM,sndk=byTicker.SNDK;
+  const best=rankedCategories[0],worst=rankedCategories.at(-1),bestAdded=rankedChanges[0],worstAdded=rankedChanges.at(-1);
+  const [gainTicker,gain]=rankedAddedReturns[0], [lossTicker,loss]=rankedAddedReturns.at(-1);
+  const list=new Intl.ListFormat(language==='zh'?'zh-CN':'en-US');
+  const names=tickers=>tickers.length?list.format(tickers):copy.research.noLeaders;
   return {
+    ...snapshotCopy,completeN:research.completeCount,incomplete:list.format(research.incompleteTickers),
     sampleName:copy.research.sampleLabels[researchSample==='all'?0:1],sampleN:research.samples[researchSample].n,
-    nvdaTotal:pct(nvda.total),above:research.aboveNvdaCount,
-    agentTotal:pct(category['agent-infra'].total),agentPositive:category['agent-infra'].positive,agentCount:category['agent-infra'].n,
-    neoTotal:pct(category.neocloud.total),opticalTotal:pct(category['optical-interconnect'].total),memoryTotal:pct(category['memory-storage'].total),computePositive:category.compute.positive,computeCount:category.compute.n,
+    nvdaTotal:pct(nvda.total),above:research.aboveNvdaCount,medianTotal:pct(research.medianTotal),
+    updateMedian:pct(median(allChanges.map(a=>a.change))),updatePositive:allChanges.filter(a=>a.change>0).length,
+    nvdaUpdate:pct(nvdaChange.change),nvdaPreviousPhase3:pct(nvdaChange.previousPhase3),nvdaPhase3:pct(nvda.d2),
+    oldMedianTotal:pct(median(allChanges.map(a=>a.previousTotal))),oldAbove:allChanges.filter(a=>a.previousTotal>nvdaChange.previousTotal).length,
+    oldPositive:allChanges.filter(a=>a.previousTotal>0).length,positive:research.positiveCount,nvdaOldTotal:pct(nvdaChange.previousTotal),
+    gainTicker,gain:pct(gain.change),lossTicker,loss:pct(loss.change),
+    bestGroup:copy.groups[best.group],bestTotal:pct(best.total),worstGroup:copy.groups[worst.group],worstTotal:pct(worst.total),
+    bestAddedGroup:copy.groups[bestAdded.group],bestAdded:pct(bestAdded.addedMedian),worstAddedGroup:copy.groups[worstAdded.group],worstAdded:pct(worstAdded.addedMedian),
     upperRally:pct(high.rally),upperD2:pct(high.d2),lowerD2:pct(low.d2),upperVol:plain(high.vol),lowerVol:plain(low.vol),rhoAll:research.samples.all.spearman.toFixed(2),rhoEquity:research.samples.equities.spearman.toFixed(2),
-    msftRally:pct(msft.rally),msftMonth:pct(msft.monthRally),nvdaMonth:pct(nvda.monthRally),crmRatio:(byTicker.CRM.vol/nvda.vol).toFixed(1),pltrRatio:(byTicker.PLTR.vol/nvda.vol).toFixed(1),oktaRatio:(byTicker.OKTA.vol/nvda.vol).toFixed(1),
-    temEnd:(100+tem.total).toFixed(1),sndkEnd:(100+sndk.total).toFixed(1),temRetained:plain(tem.retainedRally),sndkRetained:plain(sndk.retainedRally),nvdaRetained:plain(nvda.retainedRally),temDD:plain(Math.abs(tem.mdd2)),nvdaDD:plain(Math.abs(nvda.mdd2))
+    leaderCount:research.leaders.length,leaderNames:names(research.leaders),robustCount:research.robustLeaders.length,robustNames:names(research.robustLeaders),
+    previousLeaderCount:previousLeaders.length,newLeaders:names(research.leaders.filter(ticker=>!previousLeaders.includes(ticker))),
+    lowVolBothCount:research.lowVolRobustLeaders.length,lowVolBothNames:names(research.lowVolRobustLeaders),
+    temRally:pct(tem.rally),sndkRally:pct(sndk.rally),temEnd:(100+tem.total).toFixed(1),sndkEnd:(100+sndk.total).toFixed(1),
+    temRetained:plain(tem.retainedRally),sndkRetained:plain(sndk.retainedRally),nvdaRetained:plain(nvda.retainedRally),
+    oldLost:allChanges.filter(a=>a.previousRetention!=null&&a.previousRetention<=0).length,
+    rallyLost:research.rallyLostCount,rallyPositive:research.rallyPositiveCount
   };
 }
-const fillResearch=text=>{const tokens=researchTokens();return text.replace(/\{(\w+)\}/g,(_,key)=>tokens[key]);};
-const researchTable=(columns,rows)=>`<table class="research-table"><thead><tr>${columns.map((label,i)=>`<th scope="col" class="${i?'numeric-cell':''}">${esc(label)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+const researchTable=(columns,rows)=>`<table class="research-table"><thead><tr>${columns.map((label,i)=>`<th scope="col" class="${i?'numeric-cell':''}">${esc(fillSnapshot(label))}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 const metricCell=(value,asPlain=false)=>`<td class="numeric-cell ${asPlain?'':sign(value)}">${asPlain?plain(value):pct(value)}</td>`;
 function renderResearch(){
   const r=copy.research;
+  const tokens=researchTokens(),fillResearch=value=>fillCopy(value,tokens);
   const cardValues=[`${research.positiveCount}<small> / ${research.completeCount}</small>`,pct(research.medianTotal),`${research.rallyLostCount}<small> / ${research.rallyPositiveCount}</small>`];
   q('#research-cards').innerHTML=r.cards.map((card,i)=>`<article><span>${esc(card.label)}</span><strong>${cardValues[i]}</strong><p>${esc(fillResearch(card.note))}</p></article>`).join('');
-  ['category','tradeoff','robust','retention'].forEach(key=>q(`#${key}-body`).textContent=fillResearch(r[key+'Body']));
-  q('#category-table').innerHTML=researchTable(r.categoryColumns,research.categories.map(c=>`<tr><th scope="row"><i class="category-dot" style="background:${groupColor(c.group)}"></i>${esc(copy.groups[c.group])}</th><td class="numeric-cell">${c.n} / ${c.totalN}</td>${['d1','rally','d2','total'].map(key=>`<td class="numeric-cell ${sign(c[key])}" style="background:rgba(${c[key]>=0?'19,124,112':'184,94,71'},${Math.min(.16,Math.abs(c[key])/350)})">${pct(c[key])}</td>`).join('')}<td class="numeric-cell">${c.positive} / ${c.n}</td></tr>`));
+  q('#research-intro').textContent=fillResearch(r.intro);
+  q('#research-conclusion').textContent=fillResearch(r.conclusion);
+  ['update','category','tradeoff','robust','retention'].forEach(key=>q(`#${key}-body`).textContent=fillResearch(r[key+'Body']));
+  q('#category-table').innerHTML=researchTable(r.categoryColumns,categories.map(c=>`<tr><th scope="row"><i class="category-dot" style="background:${groupColor(c.group)}"></i>${esc(copy.groups[c.group])}</th><td class="numeric-cell">${c.n} / ${c.totalN}</td>${['d1','rally','d2','addedMedian','total'].map(key=>`<td class="numeric-cell ${sign(c[key])}" style="background:rgba(${c[key]>=0?'19,124,112':'184,94,71'},${Math.min(.16,Math.abs(c[key])/350)})">${pct(c[key])}</td>`).join('')}<td class="numeric-cell">${c.positive} / ${c.n}</td></tr>`));
   q('#research-sample').innerHTML=['all','equities'].map((key,i)=>`<button type="button" data-sample="${key}" aria-pressed="${researchSample===key}">${esc(r.sampleLabels[i])} (${research.samples[key].n})</button>`).join('');
   q('#quartile-table').innerHTML=researchTable(r.quartileColumns,research.samples[researchSample].quartiles.map(c=>`<tr><th scope="row">${esc(r.quartileNames[c.q])}</th><td class="numeric-cell">${c.n}</td>${['rally','d2','total','vol'].map(key=>metricCell(c[key],key==='vol')).join('')}</tr>`));
-  q('#robust-table').innerHTML=researchTable(r.robustColumns,['NVDA',...research.leaders].map(t=>{const a=byTicker[t];return `<tr class="${t==='NVDA'?'benchmark-row':''}"><th scope="row">${assetLabel(a)}</th>${['d1','rally','d2','total','vol','monthRally'].map(key=>metricCell(a[key],key==='vol')).join('')}</tr>`;}));
-  q('#retention-table').innerHTML=researchTable(r.retentionColumns,['NVDA','TEM','SNDK','LITE','CRWV','KXIAY'].map(t=>{const a=byTicker[t],value=100+a.total;return `<tr class="${t==='NVDA'?'benchmark-row':''}"><th scope="row">${assetLabel(a)}</th><td class="numeric-cell capital-cell"><span class="capital-bar" style="width:${value/160*100}%;background:${a.total>=0?'var(--teal)':'var(--coral)'}"></span><b>${value.toFixed(1)}</b></td>${metricCell(a.rally)}${metricCell(a.repair,true)}${metricCell(a.retainedRally,true)}${metricCell(a.mdd2)}</tr>`;}));
+  q('#robust-table').innerHTML=researchTable(r.robustColumns,['NVDA',...research.leaders].map(t=>{const a=byTicker[t];return `<tr class="${t==='NVDA'?'benchmark-row':''}"><th scope="row">${assetLabel(a)}</th>${['d1','rally','d2','total','vol','monthD1','monthRally'].map(key=>metricCell(a[key],key==='vol')).join('')}</tr>`;}));
+  const maxCapital=Math.max(100,...retentionTickers.map(t=>100+byTicker[t].total));
+  q('#retention-table').innerHTML=researchTable(r.retentionColumns,retentionTickers.map(t=>{const a=byTicker[t],value=100+a.total;return `<tr class="${t==='NVDA'?'benchmark-row':''}"><th scope="row">${assetLabel(a)}</th><td class="numeric-cell capital-cell"><span class="capital-bar" style="width:${value/maxCapital*100}%;background:${a.total>=0?'var(--teal)':'var(--coral)'}"></span><b>${value.toFixed(1)}</b></td>${metricCell(a.rally)}${metricCell(a.repair,true)}${metricCell(sinceOct30[t].previousRetention,true)}${metricCell(a.retainedRally,true)}${metricCell(a.mdd2)}</tr>`;}));
   renderScatter();
 }
 function renderScatter(){
@@ -260,7 +317,7 @@ function openDetail(t){
   q('#dialog-phases').innerHTML=['d1','rally','d2'].map((key,i)=>{const delta=a[key]==null?null:a[key]-nvda[key];return `<div class="dialog-phase"><span>${esc(copy.phaseNames[i])}</span><strong class="${sign(a[key])}">${pct(a[key])}</strong><p>${delta==null?esc(copy.unavailable):esc(copy.detailVs)+' '+(delta>=0?'+':'')+delta.toFixed(1)+' '+esc(copy.detailPp)}</p></div>`;}).join('');
   const values=[pct(a.v5),pct(a.v10),a.rally==null?copy.unavailable:a.days10==null?copy.notReached:a.days10+' '+copy.tradingDays,a.rally==null?copy.unavailable:a.days20==null?copy.notReached:a.days20+' '+copy.tradingDays,pct(a.mdd2),plain(a.retainedRally),pct(a.oct),pct(a.monthRally)];
   q('#detail-grid').innerHTML=values.map((v,i)=>`<div class="detail-item"><span>${esc(copy.detailLabels[i])}</span><strong class="${i===2||i===3?'text-value':''}">${esc(v)}</strong></div>`).join('');
-  q('#asset-dialog [data-copy=detailFootnote]').textContent=copy.detailFootnote+' '+copy.quoteTimeLabel+': '+a.priceDate+'. '+(copy.quoteNotes[a.ticker]||'');
+  q('#asset-dialog [data-copy=detailFootnote]').textContent=fillSnapshot(copy.detailFootnote)+' '+copy.quoteTimeLabel+': '+a.priceDate+'. '+(copy.quoteNotes[a.ticker]||'');
   if(!q('#asset-dialog').open)q('#asset-dialog').showModal();
 }
 q('#dialog-close').addEventListener('click',()=>q('#asset-dialog').close());
@@ -279,6 +336,7 @@ q('#download-all').addEventListener('click',()=>downloadPublicData());
 q('#download-filtered').addEventListener('click',()=>downloadPublicData(filtered));
 q('#print').addEventListener('click',()=>window.print());
 function renderLocale(){
+  snapshotCopy=snapshotTokens();
   document.documentElement.lang=language==='zh'?'zh-CN':'en';
   document.title=copy.title;
   q('meta[name=description]').content=copy.metaDescription;
